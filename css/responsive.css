@@ -1,0 +1,119 @@
+/* ============================================================
+ * AnatomAR — RESPONSIVE: bố cục theo kích thước màn hình
+ * ============================================================ */
+
+/* Máy tính bảng ngang */
+@media (max-width: 1100px) {
+  .main-nav a { padding: 8px 9px; font-size: 0.84rem; }
+  .lesson-layout { grid-template-columns: minmax(0, 1fr) 280px; }
+  .map-layout { grid-template-columns: minmax(0, 1fr) 300px; }
+  .td-layout { grid-template-columns: minmax(0, 1fr) 300px; }
+  .body3d-layout { grid-template-columns: minmax(0, 1fr) 300px; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .stat-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Máy tính bảng dọc / điện thoại lớn */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 10px; }
+  .hero-visual { min-height: 240px; order: -1; }
+  .hero-heart-wrap { width: min(210px, 60%); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .lesson-layout, .map-layout, .about-grid, .td-layout, .body3d-layout, .org-layout { grid-template-columns: 1fr; }
+  .org-picker { position: static; flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+  .org-tab { grid-template-columns: auto auto; min-width: 132px; }
+  .org-tab .ot-size { display: none; }
+  .org-stage .ill3d-stage { min-height: 340px; }
+  .lesson-aside, .map-side, .body3d-side { position: static; }
+  .map-stage { min-height: 420px; }
+  .system-hero { grid-template-columns: 1fr; }
+  .td-canvas-wrap { height: 480px; }
+  .map-canvas-wrap { height: 480px; }
+  .body3d-canvas-wrap { height: 480px; }
+  .ill3d-stage { height: 380px; }
+  .td-sidebar { order: 2; }
+
+  /* Menu thu gọn */
+  .nav-toggle { display: flex; }
+  .main-nav {
+    position: fixed; top: var(--header-h); left: 0; right: 0;
+    flex-direction: column; gap: 4px; padding: 14px 18px 20px;
+    background: rgba(9, 15, 28, 0.98); border-bottom: 1px solid var(--line);
+    transform: translateY(-12px); opacity: 0; visibility: hidden;
+    transition: transform 0.25s, opacity 0.25s, visibility 0.25s;
+    max-height: calc(100vh - var(--header-h)); overflow-y: auto;
+  }
+  .main-nav.open { transform: none; opacity: 1; visibility: visible; }
+  .main-nav a { padding: 12px 14px; font-size: 0.95rem; }
+  .user-chip .user-meta { display: none; }
+  .user-chip { padding: 4px; }
+}
+
+/* Điện thoại */
+@media (max-width: 620px) {
+  body { font-size: 15px; }
+  .app-main { padding: calc(var(--header-h) + 20px) 14px 56px; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .stat-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat-card { padding: 16px; }
+  .stat-card .sc-value { font-size: 1.5rem; }
+  .brand-sub { display: none; }
+  .hero-stats { gap: 16px; }
+  .quiz-question-card { padding: 20px 16px; }
+  .quiz-q-text { font-size: 1rem; }
+  .card { padding: 17px; }
+  .lesson-row .lr-main span { white-space: normal; }
+  .map-toolbar { position: static; padding: 8px 8px 0; justify-content: center; }
+  .map-view-toggle { position: static; margin: 8px auto 0; width: max-content; }
+  .map-view-toggle button { padding: 7px 10px; font-size: 0.74rem; }
+  .map-filter { position: static; margin: 8px auto 0; max-width: 100%; justify-content: center; }
+  .map-stage { display: flex; flex-direction: column; padding-bottom: 12px; }
+  .map-legend { position: static; margin: 10px 8px 0; width: calc(100% - 16px); flex-direction: row; flex-wrap: wrap; gap: 8px 14px; }
+  .map-stage svg { max-height: 62vh; }
+  .footer-inner { flex-direction: column; }
+  .footer-meta { align-items: flex-start; }
+  .lesson-nav .btn { flex: 1; }
+  .demo-account-row { flex-direction: column; align-items: flex-start; }
+  .toast-area { left: 14px; right: 14px; }
+  .toast { max-width: none; }
+  .role-picker { grid-template-columns: 1fr; }
+  .auth-card { padding: 24px 18px; }
+  .result-actions .btn { flex: 1; min-width: 140px; }
+  .td-stage { padding: 0; }
+  .td-canvas-wrap { height: 58vh; min-height: 340px; }
+  .td-toolbar { flex-direction: row; top: 8px; right: 8px; left: 8px; justify-content: flex-end; flex-wrap: wrap; }
+  .td-tool { width: 34px; height: 34px; }
+  .td-hotspot { width: 26px; height: 26px; font-size: 0.72rem; }
+  .map-canvas-wrap { height: 58vh; min-height: 340px; }
+  .ill3d-stage { height: 340px; }
+  .ill3d-toolbar { flex-direction: row; top: 8px; right: 8px; left: 8px; justify-content: flex-end; flex-wrap: wrap; }
+  .ill3d-tool { width: 32px; height: 32px; }
+  .ill3d-hotspot { width: 24px; height: 24px; font-size: 0.68rem; }
+  .ill3d-info { min-height: 70px; padding: 10px 13px; }
+  .ill3d-legend { padding: 0 13px 11px; }
+  .system-hero-3d { width: 104px; height: 104px; }
+  .td-steps { grid-template-columns: repeat(2, 1fr); }
+  .td-flowbar { gap: 8px; }
+  .td-flow-btn { flex: 1; }
+  .td-promo { gap: 12px; }
+  .td-promo .btn { width: 100%; justify-content: center; }
+  .crumbs-bar { gap: 8px; }
+
+  /* Cơ thể người 3D trên điện thoại */
+  .body3d-canvas-wrap { height: 58vh; min-height: 340px; }
+  .b3-zoombar { top: auto; bottom: 12px; right: 12px; }
+  .b3-viewbar { gap: 5px; }
+  .b3-vbtn { padding: 6px 9px; font-size: 0.72rem; min-width: 32px; }
+  .body3d-badge { font-size: 0.6rem; padding: 3px 9px; max-width: 60%; }
+  .body3d-controls { padding: 12px; gap: 12px; }
+  .b3-ctl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px 10px; }
+  .b3-ctl label { font-size: 0.62rem; letter-spacing: 0.2px; }
+  .b3-ctl output { font-size: 0.66rem; }
+  .b3-switches { gap: 8px; }
+  .b3-switch { font-size: 0.72rem; padding: 5px 10px 5px 7px; }
+  .b3-groups-head { font-size: 0.64rem; }
+  .b3-mini { font-size: 0.66rem; padding: 3px 7px; }
+  .b3-chips { gap: 6px; }
+  .b3-chip { font-size: 0.7rem; padding: 4px 9px; }
+  .b3-search input { font-size: 0.82rem; }
+}
