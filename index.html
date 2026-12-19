@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=7" />
-  <link rel="stylesheet" href="css/responsive.css?v=6" />
+  <link rel="stylesheet" href="css/style.css?v=10" />
+  <link rel="stylesheet" href="css/responsive.css?v=9" />
 </head>
 <body>
   <!-- Nền trang trí: quầng sáng + lưới + nhiễu hạt -->
@@ -33,7 +33,7 @@
           <path d="M16 28C8 22 3 17 3 11a7 7 0 0 1 13-3.6A7 7 0 0 1 29 11c0 6-5 11-13 17z" fill="var(--red)"/>
           <path class="brand-ecg" d="M6 15h6l2-5 3 9 2-4h7" stroke="#0b1424" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span class="brand-text">Anatom<span class="brand-accent">AR</span>
+        <span class="brand-text"><span>Anatom<span class="brand-accent">AR</span></span>
           <small class="brand-sub">Giải phẫu hệ tuần hoàn</small>
         </span>
       </a>
@@ -41,15 +41,14 @@
       <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
         <a href="#/" data-route="home">Trang chủ</a>
         <a href="#/he-co-quan" data-route="systems">Hệ cơ quan</a>
+        <a href="#/bai-hoc" data-route="lessons">Bài học</a>
         <a href="#/ban-do" data-route="map">Bản đồ</a>
         <a href="#/tim-3d" data-route="heart3d">Tim 3D</a>
-        <a href="#/co-the-3d" data-route="body3d">Cơ thể 3D</a>
-        <a href="#/co-quan-3d" data-route="organs3d">Cơ quan 3D</a>
-        <a href="#/bai-hoc" data-route="lessons">Bài học</a>
+        <a href="#/flashcard" data-route="flashcard">Flashcard</a>
         <a href="#/luyen-tap" data-route="practice">Luyện tập</a>
         <a href="#/tien-do" data-route="progress">Tiến độ</a>
-        <a href="#/gioi-thieu" data-route="about">Giới thiệu</a>
         <a href="#/giang-vien" data-route="teacher" id="navTeacher" class="nav-teacher" hidden>Giảng viên</a>
+        <a href="#/quan-tri" data-route="admin" id="navAdmin" class="nav-admin" hidden>Quản trị</a>
       </nav>
 
       <div class="header-actions">
@@ -94,22 +93,24 @@
   <div id="toastArea" class="toast-area" aria-live="polite"></div>
 
   <!-- Dữ liệu trước, module sau, main.js cuối cùng -->
-  <script src="js/data/lessons.js?v=2"></script>
-  <script src="js/data/questions.js?v=2"></script>
+  <script src="js/data/lessons.js?v=3"></script>
+  <script src="js/data/questions.js?v=3"></script>
   <script src="js/data/heart3d.js?v=4"></script>
   <script src="js/data/body3d.js?v=1"></script>
-  <script src="js/modules/store.js?v=2"></script>
-  <script src="js/modules/diagrams.js?v=2"></script>
+  <script src="js/modules/store.js?v=5"></script>
+  <script src="js/modules/diagrams.js?v=3"></script>
   <script src="js/modules/engine3d.js?v=5"></script>
-  <script src="js/modules/models3d.js?v=6"></script>
+  <script src="js/modules/models3d.js?v=8"></script>
   <script src="js/modules/body3d.js?v=4"></script>
-  <script src="js/modules/illustrations3d.js?v=3"></script>
+  <script src="js/modules/illustrations3d.js?v=4"></script>
   <script src="js/modules/map.js?v=14"></script>
-  <script src="js/modules/organs3d.js?v=1"></script>
-  <script src="js/modules/quiz.js?v=2"></script>
+  <script src="js/modules/organs3d.js?v=2"></script>
+  <script src="js/modules/quiz.js?v=3"></script>
+  <script src="js/modules/flashcards.js?v=1"></script>
   <script src="js/modules/heart3d.js?v=7"></script>
-  <script src="js/modules/views.js?v=5"></script>
-  <script src="js/modules/auth.js?v=3"></script>
-  <script src="js/main.js?v=6"></script>
+  <script src="js/modules/views.js?v=7"></script>
+  <script src="js/modules/auth.js?v=5"></script>
+  <script src="js/modules/admin.js?v=1"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>

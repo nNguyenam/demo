@@ -97,9 +97,137 @@ window.Illustrations3D = (function () {
     return { parts, flow, real: true };
   }
 
-  /* ---------- Bài "tuan-hoan-phoi": dùng model .glb THẬT (lungs.glb) ---------- */
-  function buildLungsReal() {
+  /* ---------- Helper dựng hotspot từ tọa độ chuẩn hóa theo kích thước hộp bao ---------- */
+  function buildHotspotsFromNorm(v, res, defs, cyOffset) {
+    const sz = res.size;
+    const cy = cyOffset || 0;
+    const blobs = {};
+    const parts = defs.map((d, idx) => {
+      const an = d.anchorNorm || [0, 0, 0];
+      const bn = d.blobNorm || [0.12, 0.12, 0.12];
+      const pos = [an[0] * sz.x, cy + an[1] * sz.y, an[2] * sz.z];
+      blobs[d.id] = E.blob(v.root, v.sphereGeo, pos, [bn[0] * sz.x, bn[1] * sz.y, bn[2] * sz.z], d.color);
+      return Object.assign({ num: idx + 1 }, d, { anchor: pos });
+    });
+    v.onUpdate((t, dt) => {
+      const k = 1 - Math.pow(0.002, dt);
+      Object.keys(blobs).forEach((id) => {
+        const m = blobs[id].material, on = v.selected === id;
+        m.opacity += ((on ? 0.45 : 0) - m.opacity) * k;
+        m.emissiveIntensity += ((on ? 0.85 : 0) - m.emissiveIntensity) * k;
+      });
+    });
+    return { parts, flow: null, real: true };
+  }
+
+  function buildSimpleReal() {
     return { parts: [], flow: null, real: true };
+  }
+
+  /* ---------- Bài Phổi & Hô hấp: dùng model .glb THẬT (lungs.glb) ---------- */
+  function buildLungsReal(v, res) {
+    return buildHotspotsFromNorm(v, res, [
+      { id: "khi-quan", label: "Khí quản & Thanh quản", color: P.amber, anchorNorm: [0, 0.38, 0.08],
+        position: "Ống dẫn khí nằm trước thực quản gồm 16–20 vòng sụn chữ C.", function: "Dẫn luồng khí sạch ấm ẩm từ thanh quản xuống chia đôi ở ngã ba carina." },
+      { id: "phe-quan", label: "Phế quản gốc phải & trái", color: P.cyan, anchorNorm: [0.09, 0.16, 0.06],
+        position: "Tách đôi từ ngã ba khí–phế quản vào rốn hai phổi.", function: "Phế quản phải to, ngắn và dốc hơn nên dị vật dễ rơi vào bên phải." },
+      { id: "phoi-phai", label: "Phổi phải (3 thùy)", color: P.sky, anchorNorm: [-0.28, -0.02, 0.14],
+        position: "Nằm trong khoang ngực phải, có khe ngang và khe chếch.", function: "Chứa hàng trăm triệu phế nang trao đổi O₂ – CO₂ với mao mạch phổi." },
+      { id: "phoi-trai", label: "Phổi trái (2 thùy + Khuyết tim)", color: P.blue, anchorNorm: [0.28, -0.05, 0.14],
+        position: "Khoang ngực trái, có khuyết tim nhường chỗ cho mỏm tim.", function: "Gồm thùy trên và thùy dưới, bọc bởi hai lá màng phổi áp suất âm." },
+      { id: "phe-nang", label: "Vùng phế nang & Màng hô hấp", color: P.red, anchorNorm: [-0.22, -0.25, 0.18],
+        position: "Tận cùng các tiểu phế quản, bao quanh bởi lưới mao mạch dày đặc.", function: "Thực hiện khuếch tán O₂ vào máu và thải CO₂ ra ngoài." },
+    ]);
+  }
+
+  /* ---------- Hệ cơ (myology.glb) ---------- */
+  function buildMyologyReal(v, res) {
+    return buildHotspotsFromNorm(v, res, [
+      { id: "co-dau-co", label: "Cơ vùng Đầu – Mặt & Ức-đòn-chũm", color: P.amber, anchorNorm: [0.08, 0.38, 0.12],
+        position: "Cơ nhai (cắn, thái dương), cơ bám da mặt và hai dải ức-đòn-chũm ở cổ.", function: "Biểu cảm khuôn mặt, nhai nuốt, xoay và gập cổ." },
+      { id: "co-nguc-bung", label: "Cơ Ngực lớn & Thành bụng", color: P.red, anchorNorm: [-0.14, 0.16, 0.18],
+        position: "Cơ ngực lớn phía trên; 4 lớp cơ bụng (thẳng bụng, chéo ngoài/trong, ngang) phía dưới.", function: "Khép cánh tay, bảo vệ tạng bụng, gập thân và hỗ trợ hô hấp gắng sức." },
+      { id: "co-lung", label: "Cơ Thang & Cơ Lưng rộng", color: P.green, anchorNorm: [0, 0.18, -0.18],
+        position: "Phủ dọc mặt sau cổ–vai (cơ thang) và lưng giữa–dưới (lưng rộng).", function: "Nâng–khép xương bả vai, giữ thẳng cột sống và kéo cánh tay ra sau." },
+      { id: "co-chi-tren", label: "Cơ Delta, Nhị đầu & Tam đầu cánh tay", color: P.cyan, anchorNorm: [-0.42, 0.12, 0.04],
+        position: "Mỏm vai (delta), mặt trước cánh tay (nhị đầu) và mặt sau (tam đầu).", function: "Dạng vai, gấp và duỗi khớp khuỷu, sấp–ngửa cẳng tay và cầm nắm." },
+      { id: "co-mong-dui", label: "Cơ Mông lớn, Tứ đầu đùi & Gân kheo", color: P.orange, anchorNorm: [-0.16, -0.12, 0.15],
+        position: "Vùng mông, mặt trước đùi (4 đầu) và mặt sau đùi (3 cơ gân kheo).", function: "Giữ thăng bằng khung chậu, duỗi hông, duỗi và gấp khớp gối." },
+      { id: "co-cang-chan", label: "Cơ Chày trước & Bụng chân – Gân Achilles", color: P.purple, anchorNorm: [0.16, -0.34, -0.08],
+        position: "Ống quyển trước (chày trước) và bắp chân sau (bụng chân + cơ dép).", function: "Nhấc bàn chân khi bước, kiễng gót bật chạy và ép tĩnh mạch đẩy máu về tim." },
+    ]);
+  }
+
+  /* ---------- Hệ xương (arthrology.glb) ---------- */
+  function buildSkeletonReal(v, res) {
+    return buildHotspotsFromNorm(v, res, [
+      { id: "hop-so", label: "Hộp sọ (22 xương sọ não & sọ mặt)", color: P.cyan, anchorNorm: [0, 0.42, 0.1],
+        position: "Đỉnh trục cơ thể — gồm khối sọ não và khối sọ mặt (hàm dưới khớp động).", function: "Bao bọc bảo vệ não bộ, mắt, tai trong và hỗ trợ nhai–nói." },
+      { id: "cot-song-nguc", label: "Cột sống (33–34 đốt) & Lồng ngực", color: P.amber, anchorNorm: [0, 0.18, -0.12],
+        position: "7 cổ – 12 ngực – 5 thắt lưng – cùng – cụt; phía trước là xương ức & 12 đôi xương sườn.", function: "Trục chịu lực chính, bảo vệ tủy sống, tim và hai lá phổi." },
+      { id: "chi-tren", label: "Đai vai, Cánh tay, Quay–Trụ & Bàn tay", color: P.blue, anchorNorm: [-0.42, 0.1, 0.04],
+        position: "Xương đòn, bả vai, cánh tay, quay (ngoài) – trụ (trong) và 27 xương bàn tay.", function: "Tạo tầm với và cử động tinh vi của đôi tay (sấp–ngửa, cầm nắm)." },
+      { id: "khung-chau-dui", label: "Khung chậu & Xương đùi – Bánh chè", color: P.red, anchorNorm: [-0.16, -0.08, 0.14],
+        position: "Xương chậu (cánh chậu–ngồi–mu), xương đùi dài nhất cơ thể và xương bánh chè.", function: "Chịu trọng lực toàn thân và truyền lực xuống hai chân." },
+      { id: "cang-ban-chan", label: "Xương Chày – Mác & 26 xương Bàn chân", color: P.green, anchorNorm: [0.16, -0.34, 0.1],
+        position: "Cẳng chân (chày trong – mác ngoài) và vòm bàn chân (sên, gót…).", function: "Tạo mắt cá vững chắc, phân tán xung lực khi đi đứng và chạy." },
+    ]);
+  }
+
+  /* ---------- Dạ dày (stomach.glb) ---------- */
+  function buildStomachReal(v, res) {
+    return buildHotspotsFromNorm(v, res, [
+      { id: "tam-vi", label: "Tâm vị (nối thực quản)", color: P.amber, anchorNorm: [-0.08, 0.34, 0.08],
+        position: "Cửa trên của dạ dày nơi thực quản xuyên qua cơ hoành đổ xuống.", function: "Cơ thắt thực quản dưới đóng mở một chiều ngăn trào ngược axit." },
+      { id: "day-vi", label: "Đáy vị (Vòm trên)", color: P.orange, anchorNorm: [0.24, 0.32, 0.06],
+        position: "Phần phình vòm nằm cao bên trái dưới vòm hoành trái.", function: "Thường chứa túi khí nuốt vào và lưu giữ tạm thức ăn mới xuống." },
+      { id: "than-vi", label: "Thân vị (3 lớp cơ trơn)", color: P.red, anchorNorm: [0.06, 0.02, 0.16],
+        position: "Phần thân rộng nhất của dạ dày, mặt trong nhiều nếp niêm mạc.", function: "Tiết axit HCl, pepsin và nhào trộn thức ăn thành nhũ trấp." },
+      { id: "mon-vi", label: "Hang & Cơ thắt môn vị → Tá tràng", color: P.cyan, anchorNorm: [-0.22, -0.26, 0.08],
+        position: "Phần thu hẹp cuối dạ dày nối vào đoạn đầu ruột non (tá tràng).", function: "Điều tiết từng lượng nhỏ nhũ trấp đi xuống tá tràng để tiêu hóa tiếp." },
+    ]);
+  }
+
+  /* ---------- Gan (liver.glb) ---------- */
+  function buildLiverReal(v, res) {
+    return buildHotspotsFromNorm(v, res, [
+      { id: "thuy-phai", label: "Thùy gan phải", color: P.red, anchorNorm: [-0.22, 0.04, 0.2],
+        position: "Thùy lớn nằm sát dưới vòm cơ hoành bên phải.", function: "Chiếm đa số khối lượng gan: chuyển hóa đường–đạm–mỡ, khử độc và tạo mật." },
+      { id: "thuy-trai", label: "Thùy gan trái", color: P.rose, anchorNorm: [0.26, 0.1, 0.16],
+        position: "Thuôn sang vùng thượng vị phía trên dạ dày.", function: "Ngăn cách với thùy phải bởi dây chằng liềm ở mặt trước." },
+      { id: "tui-mat", label: "Vùng Túi mật & Cuống gan", color: P.green, anchorNorm: [-0.14, -0.2, 0.18],
+        position: "Mặt dưới thùy gan phải và rốn gan (nơi tĩnh mạch cửa đi vào).", function: "Túi mật cô đặc dịch mật tiết xuống tá tràng nhũ tương hóa chất béo." },
+    ]);
+  }
+
+  /* ---------- Não bộ (brain.glb) ---------- */
+  function buildBrainReal(v, res) {
+    return buildHotspotsFromNorm(v, res, [
+      { id: "thuy-tran", label: "Thùy trán", color: P.red, anchorNorm: [0, 0.18, 0.34],
+        position: "Phần trước đại não ngay sau xương trán.", function: "Chỉ huy vận động có ý thức, tư duy logic, lập kế hoạch và phát âm." },
+      { id: "thuy-dinh", label: "Thùy đỉnh", color: P.cyan, anchorNorm: [0, 0.36, -0.05],
+        position: "Vùng đỉnh trên của bán cầu đại não.", function: "Tiếp nhận và phân tích cảm giác xúc giác, đau, nhiệt và định hướng không gian." },
+      { id: "thuy-thai-duong", label: "Thùy thái dương", color: P.amber, anchorNorm: [-0.34, -0.04, 0.04],
+        position: "Hai bên bán cầu, ngang vùng thái dương.", function: "Xử lý thính giác, hiểu ngôn ngữ và lưu trữ trí nhớ." },
+      { id: "thuy-cham", label: "Thùy chẩm", color: P.purple, anchorNorm: [0, 0.08, -0.36],
+        position: "Phần sau cùng của đại não.", function: "Trung tâm xử lý thị giác (hình ảnh, màu sắc, chuyển động)." },
+      { id: "tieu-than-nao", label: "Tiểu não & Thân não", color: P.green, anchorNorm: [0, -0.28, -0.2],
+        position: "Nằm dưới thùy chẩm, phía sau cầu não và hành não.", function: "Tiểu não giữ thăng bằng; thân não điều hòa nhịp tim, huyết áp và hơi thở." },
+    ]);
+  }
+
+  /* ---------- Thận (kidney.glb) ---------- */
+  function buildKidneyReal(v, res) {
+    return buildHotspotsFromNorm(v, res, [
+      { id: "vo-than", label: "Lớp Vỏ thận", color: P.red, anchorNorm: [0.22, 0.14, 0.18],
+        position: "Phần ngoài cùng của nhu mô thận.", function: "Chứa hàng triệu cầu thận lọc huyết tương (~180 L dịch lọc/ngày)." },
+      { id: "tuy-be-than", label: "Tủy thận & Bể thận", color: P.amber, anchorNorm: [-0.04, 0.02, 0.18],
+        position: "Vùng trung tâm gồm các tháp thận đổ vào đài và bể thận.", function: "Cô đặc nước tiểu qua quai Henle & ống góp rồi gom vào bể thận." },
+      { id: "cuong-mach", label: "Động mạch & Tĩnh mạch thận", color: P.blue, anchorNorm: [-0.26, 0.06, 0.1],
+        position: "Đi vào rốn thận từ động mạch chủ bụng và tĩnh mạch chủ dưới.", function: "Đưa ~20–25% lượng máu tim tống mỗi phút vào thận lọc." },
+      { id: "nieu-quan", label: "Niệu quản", color: P.cyan, anchorNorm: [-0.18, -0.34, 0.06],
+        position: "Ống cơ trơn đi xuống từ bể thận tới bàng quang.", function: "Vận chuyển nước tiểu bằng nhu động xuống bàng quang dự trữ." },
+    ]);
   }
 
   /* ---------- Bài "tong-quan" & "tuan-hoan-he-thong": dùng cardiovascular.glb THẬT ---------- */
@@ -164,9 +292,29 @@ window.Illustrations3D = (function () {
       missingText: "Chưa có mô hình 3D thật cho giường mao mạch và trao đổi chất.",
     },
     "mau": {
-      missing: true,
+      gallery: true,
       title: "Thành phần máu",
-      missingText: "Chưa có mô hình 3D thật cho các thành phần máu (hồng cầu, bạch cầu, tiểu cầu, huyết tương).",
+    },
+    "mau-hong-cau": {
+      buildReal: buildSimpleReal, model: "red-blood-cell",
+      modelOpts: { height: 2.4, centerY: 0, roughness: 0.58 },
+      title: "Hồng cầu",
+      cam: { camPos: [0.4, 0.2, 5.4], target: [0, 0, 0], minDist: 1.6, maxDist: 10 },
+      legend: [[P.red, "Vận chuyển O₂ và CO₂"]],
+    },
+    "mau-bach-cau": {
+      buildReal: buildSimpleReal, model: "white-blood-cell",
+      modelOpts: { height: 2.4, centerY: 0, roughness: 0.58 },
+      title: "Bạch cầu",
+      cam: { camPos: [0.4, 0.2, 5.4], target: [0, 0, 0], minDist: 1.6, maxDist: 10 },
+      legend: [[P.cyan, "Bảo vệ cơ thể"]],
+    },
+    "mau-tieu-cau": {
+      buildReal: buildSimpleReal, model: "platelet",
+      modelOpts: { height: 2.4, centerY: 0, roughness: 0.58 },
+      title: "Tiểu cầu",
+      cam: { camPos: [0.4, 0.2, 5.4], target: [0, 0, 0], minDist: 1.6, maxDist: 10 },
+      legend: [[P.amber, "Tham gia đông máu"]],
     },
     "tuan-hoan-phoi": {
       buildReal: buildLungsReal, model: "lungs",
@@ -182,10 +330,122 @@ window.Illustrations3D = (function () {
       cam: { camPos: [0, 0.5, 11.5], target: [0, 0, 0], minDist: 5, maxDist: 26 },
       legend: [[P.red, "Động mạch — giàu O₂"], [P.blue, "Tĩnh mạch — nghèo O₂"]],
     },
+    "co-tong-quan": {
+      buildReal: buildMyologyReal, model: "myology",
+      modelOpts: { height: 5.8, centerY: 0, roughness: 0.62 },
+      title: "Hệ cơ toàn thân (myology.glb)",
+      cam: { camPos: [0.4, 0.4, 11.2], target: [0, 0, 0], minDist: 4, maxDist: 24 },
+      legend: [[P.amber, "Đầu–cổ"], [P.red, "Ngực–bụng & Đùi"], [P.green, "Lưng"], [P.cyan, "Chi trên"]],
+    },
+    "co-dau-co-than": {
+      buildReal: buildMyologyReal, model: "myology",
+      modelOpts: { height: 5.8, centerY: 0, roughness: 0.62 },
+      title: "Cơ đầu – cổ & thân mình (myology.glb)",
+      cam: { camPos: [0.2, 1.4, 8.6], target: [0, 1.0, 0], minDist: 3.5, maxDist: 22 },
+      legend: [[P.amber, "Cơ mặt & Cổ"], [P.red, "Ngực & Bụng"], [P.green, "Cơ lưng"]],
+    },
+    "co-chi-tren": {
+      buildReal: buildMyologyReal, model: "myology",
+      modelOpts: { height: 5.8, centerY: 0, roughness: 0.62 },
+      title: "Cơ vai & chi trên (myology.glb)",
+      cam: { camPos: [-1.4, 0.9, 8.2], target: [-0.8, 0.6, 0], minDist: 3.5, maxDist: 22 },
+      legend: [[P.cyan, "Delta · Nhị đầu · Tam đầu · Cẳng tay"]],
+    },
+    "co-chi-duoi": {
+      buildReal: buildMyologyReal, model: "myology",
+      modelOpts: { height: 5.8, centerY: 0, roughness: 0.62 },
+      title: "Cơ hông & chi dưới (myology.glb)",
+      cam: { camPos: [0.4, -0.8, 9.2], target: [0, -1.0, 0], minDist: 3.5, maxDist: 22 },
+      legend: [[P.orange, "Mông & Đùi"], [P.purple, "Cẳng chân & Gân Achilles"]],
+    },
+    "xuong-tong-quan": {
+      buildReal: buildSkeletonReal, model: "arthrology",
+      modelOpts: { height: 5.8, centerY: 0, roughness: 0.58 },
+      title: "Hệ xương toàn thân (arthrology.glb)",
+      cam: { camPos: [0.4, 0.4, 11.2], target: [0, 0, 0], minDist: 4, maxDist: 24 },
+      legend: [[P.cyan, "Xương trục"], [P.amber, "Chi trên"], [P.red, "Đai chậu & Đùi"], [P.green, "Cẳng–Bàn chân"]],
+    },
+    "xuong-dau-cot-song": {
+      buildReal: buildSkeletonReal, model: "arthrology",
+      modelOpts: { height: 5.8, centerY: 0, roughness: 0.58 },
+      title: "Sọ, cột sống & lồng ngực (arthrology.glb)",
+      cam: { camPos: [0.8, 1.6, 8.4], target: [0, 1.2, 0], minDist: 3.5, maxDist: 22 },
+      legend: [[P.cyan, "Hộp sọ"], [P.amber, "Cột sống & Lồng ngực"]],
+    },
+    "xuong-chi-tren": {
+      buildReal: buildSkeletonReal, model: "arthrology",
+      modelOpts: { height: 5.8, centerY: 0, roughness: 0.58 },
+      title: "Đai vai & xương chi trên (arthrology.glb)",
+      cam: { camPos: [-1.4, 0.9, 8.2], target: [-0.8, 0.6, 0], minDist: 3.5, maxDist: 22 },
+      legend: [[P.blue, "Đòn · Bả vai · Cánh tay · Quay–Trụ · Bàn tay"]],
+    },
+    "xuong-chi-duoi": {
+      buildReal: buildSkeletonReal, model: "arthrology",
+      modelOpts: { height: 5.8, centerY: 0, roughness: 0.58 },
+      title: "Đai chậu & xương chi dưới (arthrology.glb)",
+      cam: { camPos: [0.4, -0.8, 9.2], target: [0, -1.0, 0], minDist: 3.5, maxDist: 22 },
+      legend: [[P.red, "Chậu & Đùi"], [P.green, "Chày–Mác & Bàn chân"]],
+    },
+    "ho-hap-duong-dan": {
+      buildReal: buildLungsReal, model: "lungs",
+      modelOpts: { height: 3.6, centerY: 0, roughness: 0.7 },
+      title: "Đường dẫn khí & Hai phổi (lungs.glb)",
+      cam: { camPos: [0.3, 0.5, 7.2], target: [0, 0.1, 0], minDist: 3.5, maxDist: 16 },
+      legend: [[P.amber, "Khí quản"], [P.cyan, "Phế quản & Phổi phải"], [P.blue, "Phổi trái"]],
+    },
+    "ho-hap-phoi-co": {
+      buildReal: buildSimpleReal, model: "alveoli",
+      modelOpts: { height: 4.6, centerY: 0, roughness: 0.62 },
+      title: "Mô hình phế nang (alveoli.glb)",
+      cam: { camPos: [0.4, 0.3, 8.4], target: [0, 0, 0], minDist: 2.5, maxDist: 18 },
+      legend: [[P.red, "Phế nang & bề mặt trao đổi khí"]],
+    },
+    "tieu-hoa-ong": {
+      buildReal: buildStomachReal, model: "stomach",
+      modelOpts: { height: 3.4, centerY: 0, roughness: 0.6 },
+      title: "Dạ dày & Thực quản – Tá tràng (stomach.glb)",
+      cam: { camPos: [0.3, 0.3, 7.2], target: [0, 0, 0], minDist: 3.5, maxDist: 15 },
+      legend: [[P.amber, "Tâm vị"], [P.orange, "Đáy vị"], [P.red, "Thân vị"], [P.cyan, "Môn vị"]],
+    },
+    "tieu-hoa-ruot": {
+      buildReal: buildStomachReal, model: "stomach",
+      modelOpts: { height: 3.4, centerY: 0, roughness: 0.6 },
+      title: "Chuyển tiếp Dạ dày → Tá tràng (stomach.glb)",
+      cam: { camPos: [-0.4, 0.2, 7.2], target: [0, 0, 0], minDist: 3.5, maxDist: 15 },
+      legend: [[P.red, "Dạ dày"], [P.cyan, "Đầu tá tràng (cửa vào ruột non)"]],
+    },
+    "tieu-hoa-tuyen": {
+      buildReal: buildLiverReal, model: "liver",
+      modelOpts: { height: 3.2, centerY: 0, roughness: 0.6 },
+      title: "Gan & Vùng túi mật (liver.glb)",
+      cam: { camPos: [0.2, 0.3, 7.0], target: [0, 0, 0], minDist: 3.5, maxDist: 15 },
+      legend: [[P.red, "Thùy phải"], [P.rose, "Thùy trái"], [P.green, "Túi mật & cuống gan"]],
+    },
+    "than-kinh-trung-uong": {
+      buildReal: buildBrainReal, model: "brain",
+      modelOpts: { height: 3.0, centerY: 0, roughness: 0.66 },
+      title: "Não bộ 3D (brain.glb)",
+      cam: { camPos: [1.6, 0.5, 6.8], target: [0, 0, 0], minDist: 3.2, maxDist: 14 },
+      legend: [[P.red, "Trán"], [P.cyan, "Đỉnh"], [P.amber, "Thái dương"], [P.purple, "Chẩm"], [P.green, "Tiểu & Thân não"]],
+    },
+    "tiet-nieu-than": {
+      buildReal: buildKidneyReal, model: "kidney",
+      modelOpts: { height: 3.2, centerY: 0, roughness: 0.6 },
+      title: "Thận & Đường dẫn niệu (kidney.glb)",
+      cam: { camPos: [0.3, 0.3, 7.0], target: [0, 0, 0], minDist: 3.2, maxDist: 15 },
+      legend: [[P.red, "Vỏ thận"], [P.amber, "Tủy & Bể thận"], [P.blue, "Mạch thận"], [P.cyan, "Niệu quản"]],
+    },
   };
 
   /* ================= HTML KHUNG MINH HỌA ================= */
   function diagramHTML(lessonId) {
+    if (lessonId === "mau") {
+      return `<div class="blood-model-gallery">
+        ${diagramHTML("mau-hong-cau")}
+        ${diagramHTML("mau-bach-cau")}
+        ${diagramHTML("mau-tieu-cau")}
+      </div>`;
+    }
     const def = DEFS[lessonId] || DEFS["tong-quan"];
     const id = DEFS[lessonId] ? lessonId : "tong-quan";
     if (def.missing) {
@@ -257,10 +517,10 @@ window.Illustrations3D = (function () {
         if (loading) loading.hidden = true;
         if (errBox) {
           errBox.hidden = false;
-          errBox.querySelector("p").textContent = "Mô hình toàn thân (45 MB) khá nặng trên thiết bị nhỏ/di động.";
+          errBox.querySelector("p").textContent = "Mô hình 3D độ phân giải cao này khá nặng trên thiết bị nhỏ hoặc di động.";
           const retry = errBox.querySelector('[data-act="retry"]');
           if (retry) {
-            retry.textContent = "Vẫn tải mô hình (45 MB)";
+            retry.textContent = "Vẫn tải mô hình 3D";
             retry.onclick = () => { errBox.hidden = true; if (loading) loading.hidden = false; mountOne(el, id, true); };
           }
         }

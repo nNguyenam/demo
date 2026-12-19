@@ -234,5 +234,204 @@ window.DATA_QUESTIONS = {
         { q: "Vì sao thất trái phải dày hơn thất phải để phục vụ vòng hệ thống?", a: ["Cần tạo áp lực lớn thắng sức cản của mạng mạch toàn thân", "Vì chứa nhiều máu hơn gấp 10 lần", "Vì nằm xa phổi", "Vì co bóp nhanh hơn thất phải"], c: 0, e: "Hai thất bơm thể tích bằng nhau mỗi nhịp, nhưng thất trái bơm vào hệ áp lực cao nên cơ dày hơn." },
       ],
     },
+    /* ================= HỆ CƠ: TỔNG QUAN ================= */
+    {
+      id: "co-tong-quan",
+      title: "Tổng quan hệ cơ",
+      lessonId: "co-tong-quan",
+      chapterId: "c5",
+      questions: [
+        { q: "Loại cơ nào hoạt động theo ý muốn và gắn vào xương qua gân?", a: ["Cơ vân", "Cơ trơn", "Cơ tim", "Cơ thành mạch"], c: 0, e: "Cơ vân (cơ xương) chịu sự điều khiển có ý thức và kéo xương chuyển động." },
+        { q: "Khi co, cơ tạo ra loại lực nào?", a: ["Chỉ tạo lực kéo", "Vừa kéo vừa đẩy", "Chỉ tạo lực đẩy", "Không sinh lực"], c: 0, e: "Sợi cơ chỉ rút ngắn khi actin trượt lên myosin nên cơ chỉ kéo, cần các cặp cơ đối vận." },
+        { q: "Hai loại sợi protein co rút chính trong tế bào cơ là?", a: ["Actin và Myosin", "Hemoglobin và Albumin", "Collagen và Elastin", "Keratin và Fibrin"], c: 0, e: "Các đầu myosin kéo sợi actin trượt vào nhau làm bắp cơ ngắn lại." },
+        { q: "Đầu bám ít di chuyển hơn của cơ vân gọi là gì?", a: ["Nguyên ủy", "Bám tận", "Mạc bọc", "Bao gân"], c: 0, e: "Nguyên ủy giữ cố định tương đối, còn bám tận di chuyển về phía nguyên ủy." },
+        { q: "Cơ tim có điểm giống cơ vân và cơ trơn lần lượt là?", a: ["Có vân ngang như cơ vân, hoạt động tự động như cơ trơn", "Không vân như cơ trơn, theo ý muốn như cơ vân", "Chỉ có ở chi trên", "Không cần oxy"], c: 0, e: "Cơ tim có vân ngang nhưng nhịp co do nút xoang nhĩ tự phát, không theo ý muốn." },
+      ],
+    },
+    /* ================= HỆ CƠ: ĐẦU CỔ & THÂN MÌNH ================= */
+    {
+      id: "co-dau-co-than",
+      title: "Cơ đầu – cổ & thân mình",
+      lessonId: "co-dau-co-than",
+      chapterId: "c5",
+      questions: [
+        { q: "Cơ nào xoay đầu sang bên đối diện và nổi rõ hai bên cổ?", a: ["Cơ ức-đòn-chũm", "Cơ cắn", "Cơ thang", "Cơ ngực bé"], c: 0, e: "Cơ ức-đòn-chũm bên trái co sẽ xoay mặt sang phải và ngược lại." },
+        { q: "Hai cơ nhai khỏe nhất đóng hàm khi cắn thức ăn là?", a: ["Cơ cắn và cơ thái dương", "Cơ vòng mắt và cơ cười", "Cơ ức-đòn-chũm và cơ thang", "Cơ thẳng bụng và cơ chéo bụng"], c: 0, e: "Cơ cắn và cơ thái dương bám vào xương hàm dưới tạo lực nghiền rất lớn." },
+        { q: "Cơ hô hấp chính ngăn giữa lồng ngực và ổ bụng là?", a: ["Cơ hoành", "Cơ thẳng bụng", "Cơ lưng rộng", "Cơ răng trước"], c: 0, e: "Cơ hoành co hạ vòm xuống giúp tăng chiều cao khoang ngực khi hít vào." },
+        { q: "Bốn cơ thành bụng trước-bên gồm những cơ nào?", a: ["Thẳng bụng, chéo bụng ngoài, chéo bụng trong, ngang bụng", "Ngực lớn, ngực bé, cơ hoành, liên sườn", "Cơ thang, lưng rộng, cơ trám, dựng sống", "Nhị đầu, tam đầu, delta, cơ may"], c: 0, e: "Bốn lớp cơ xếp đan chéo tạo thành bụng vững chắc bảo vệ tạng." },
+        { q: "Hai cơ nông rộng nhất phủ vùng lưng trên và lưng dưới là?", a: ["Cơ thang và cơ lưng rộng", "Cơ thẳng bụng và cơ ngực lớn", "Cơ mông lớn và cơ đùi", "Cơ ức-đòn-chũm và cơ bậc thang"], c: 0, e: "Cơ thang ở lưng trên–cổ điều khiển bả vai; cơ lưng rộng ở lưng giữa–dưới kéo cánh tay." },
+      ],
+    },
+    /* ================= HỆ CƠ: VAI & CHI TRÊN ================= */
+    {
+      id: "co-chi-tren",
+      title: "Cơ vai & chi trên",
+      lessonId: "co-chi-tren",
+      chapterId: "c5",
+      questions: [
+        { q: "Cơ nào phủ ngoài khớp vai, dạng cánh tay từ 15° đến 90°?", a: ["Cơ delta", "Cơ nhị đầu cánh tay", "Cơ tam đầu cánh tay", "Cơ sấp tròn"], c: 0, e: "Cơ delta tạo dáng tròn bờ vai và là cơ dạng vai chính." },
+        { q: "Cơ nào nằm ở mặt trước cánh tay và gấp khớp khuỷu?", a: ["Cơ nhị đầu cánh tay (và cơ cánh tay)", "Cơ tam đầu cánh tay", "Cơ trên gai", "Cơ dưới vai"], c: 0, e: "Nhị đầu cánh tay nằm khoang trước cánh tay, vừa gấp khuỷu vừa ngửa cẳng tay." },
+        { q: "Cơ nào ở mặt sau cánh tay đối vận với cơ nhị đầu để duỗi khuỷu?", a: ["Cơ tam đầu cánh tay", "Cơ cánh tay quay", "Cơ quạ-cánh tay", "Cơ sấp tròn"], c: 0, e: "Cơ tam đầu có 3 đầu bám tận vào mỏm khuỷu xương trụ." },
+        { q: "Nhóm 4 cơ chóp xoay vai (rotator cuff) gồm?", a: ["Trên gai, dưới gai, tròn bé, dưới vai", "Delta, ngực lớn, lưng rộng, cơ thang", "Nhị đầu, tam đầu, cánh tay, sấp tròn", "Cơ trám, nâng vai, răng trước, tròn lớn"], c: 0, e: "Bốn cơ chóp xoay ôm chặt chỏm xương cánh tay giữ vững khớp vai." },
+        { q: "Đa số cơ gấp cổ tay và các ngón tay nằm ở mặt nào của cẳng tay?", a: ["Mặt trước (trong)", "Mặt sau (ngoài)", "Chỉ nằm trong lòng bàn tay", "Ở cánh tay sau"], c: 0, e: "Khoang trước cẳng tay chứa nhóm gấp–sấp; khoang sau chứa nhóm duỗi–ngửa." },
+      ],
+    },
+    /* ================= HỆ CƠ: HÔNG & CHI DƯỚI ================= */
+    {
+      id: "co-chi-duoi",
+      title: "Cơ hông & chi dưới",
+      lessonId: "co-chi-duoi",
+      chapterId: "c5",
+      questions: [
+        { q: "Cơ nào ở mặt trước đùi có 4 đầu và thực hiện duỗi khớp gối?", a: ["Cơ tứ đầu đùi", "Nhóm cơ gân kheo", "Cơ mông lớn", "Cơ bụng chân"], c: 0, e: "Tứ đầu đùi (thẳng đùi, rộng ngoài, rộng trong, rộng giữa) là khối cơ duỗi gối chính." },
+        { q: "Nhóm cơ gân kheo (hamstrings) mặt sau đùi gồm ba cơ nào?", a: ["Nhị đầu đùi, bán gân, bán màng", "Thẳng đùi, cơ may, cơ thon", "Mông lớn, mông nhỡ, mông bé", "Chày trước, mác dài, cơ dép"], c: 0, e: "Cả 3 cơ mặt sau đùi đều gấp gối và duỗi hông." },
+        { q: "Cơ nào dài nhất cơ thể, chạy chéo mặt trước đùi từ gai chậu tới mặt trong xương chày?", a: ["Cơ may (sartorius)", "Cơ thẳng đùi", "Cơ mông lớn", "Cơ nhị đầu cánh tay"], c: 0, e: "Cơ may chạy chéo qua cả khớp hông và khớp gối, giúp ngồi bắt chéo chân." },
+        { q: "Cơ mông nhỡ có vai trò đặc biệt gì khi đi bộ?", a: ["Giữ thăng bằng khung chậu không bị nghiêng khi nhấc chân kia", "Gấp khớp gối", "Gấp ngón chân", "Duỗi cột sống cổ"], c: 0, e: "Cơ mông nhỡ và mông bé dạng hông, giữ chậu thăng bằng mỗi bước đi." },
+        { q: "Gân gót (Achilles) nối hai cơ nào xuống xương gót?", a: ["Cơ bụng chân và cơ dép", "Cơ chày trước và mác dài", "Cơ tứ đầu đùi và cơ may", "Cơ bán gân và bán màng"], c: 0, e: "Hai cơ tạo thành khối tam đầu cẳng chân giúp kiễng gót và bật nhảy." },
+      ],
+    },
+    /* ================= HỆ XƯƠNG: TỔNG QUAN ================= */
+    {
+      id: "xuong-tong-quan",
+      title: "Tổng quan hệ xương & khớp",
+      lessonId: "xuong-tong-quan",
+      chapterId: "c6",
+      questions: [
+        { q: "Bộ xương người trưởng thành có bao nhiêu xương?", a: ["206 xương (80 trục + 126 treo)", "126 xương", "270 xương", "180 xương"], c: 0, e: "80 xương trục ở đầu–thân và 126 xương treo ở đai vai, chi trên, đai chậu, chi dưới." },
+        { q: "Nơi tạo ra hồng cầu, bạch cầu và tiểu cầu ở người lớn là?", a: ["Tủy xương đỏ trong xương xốp", "Sụn khớp", "Ống tủy vàng chứa mỡ", "Màng ngoài xương"], c: 0, e: "Tủy đỏ ở đầu xương dài, xương ức, xương chậu, thân đốt sống tạo tế bào máu." },
+        { q: "Khớp đường khâu giữa các xương hộp sọ thuộc loại khớp nào?", a: ["Khớp bất động", "Khớp hoạt dịch", "Khớp chỏm cầu", "Khớp bản lề"], c: 0, e: "Các xương vòm sọ khớp chặt vào nhau để bảo vệ não tối đa." },
+        { q: "Xương bánh chè và xương cổ tay thuộc nhóm hình thái nào?", a: ["Xương vừng (bánh chè) và xương ngắn (cổ tay)", "Xương dẹt", "Xương dài", "Xương sụn"], c: 0, e: "Xương bánh chè là xương vừng lớn nhất; xương cổ tay, cổ chân là xương ngắn." },
+        { q: "Khoảng bao nhiêu phần trăm lượng canxi của cơ thể được dự trữ trong xương?", a: ["Khoảng 99%", "Khoảng 20%", "Khoảng 50%", "Khoảng 5%"], c: 0, e: "Xương là kho dự trữ canxi và phospho lớn nhất của cơ thể." },
+      ],
+    },
+    /* ================= HỆ XƯƠNG: SỌ, CỘT SỐNG, LỒNG NGỰC ================= */
+    {
+      id: "xuong-dau-cot-song",
+      title: "Xương sọ, cột sống & lồng ngực",
+      lessonId: "xuong-dau-cot-song",
+      chapterId: "c6",
+      questions: [
+        { q: "Số đốt sống đoạn Cổ – Ngực – Thắt lưng lần lượt là?", a: ["7 cổ – 12 ngực – 5 thắt lưng", "5 cổ – 12 ngực – 7 thắt lưng", "7 cổ – 10 ngực – 5 thắt lưng", "6 cổ – 12 ngực – 6 thắt lưng"], c: 0, e: "7C – 12T – 5L kèm 5 đốt cùng hợp nhất và 4–5 đốt cụt." },
+        { q: "Xương nào duy nhất trong khối xương sọ khớp động được để nhai?", a: ["Xương hàm dưới", "Xương hàm trên", "Xương đỉnh", "Xương chẩm"], c: 0, e: "Xương hàm dưới khớp với xương thái dương qua khớp thái dương–hàm." },
+        { q: "Đốt sống cổ C1 (đốt đội) và C2 (đốt trục) phối hợp giúp thực hiện động tác nào?", a: ["C1 đỡ sọ giúp gật đầu; C1 xoay quanh mỏm răng C2 giúp lắc đầu", "Thở bụng", "Nâng bả vai", "Gấp thắt lưng"], c: 0, e: "Khớp chẩm–đội gật đầu; khớp đội–trục xoay đầu." },
+        { q: "Ba phần của xương ức từ trên xuống dưới là?", a: ["Cán ức, thân ức, mỏm mũi kiếm", "Chỏm, cổ, thân", "Đầu, thân, đuôi", "Cung trước, cung sau, mỏm gai"], c: 0, e: "Cán ức khớp với xương đòn và sụn sườn 1; thân ức nối sườn 2–7." },
+        { q: "Cách phân loại 12 đôi xương sườn thành thật – giả – cụt?", a: ["1–7 thật, 8–10 giả, 11–12 cụt", "1–5 thật, 6–10 giả, 11–12 cụt", "1–8 thật, 9–12 cụt", "1–10 thật, 11–12 giả"], c: 0, e: "Đôi 1–7 gắn trực tiếp vào xương ức; 8–10 gắn gián tiếp; 11–12 tự do phía trước." },
+      ],
+    },
+    /* ================= HỆ XƯƠNG: CHI TRÊN ================= */
+    {
+      id: "xuong-chi-tren",
+      title: "Đai vai & xương chi trên",
+      lessonId: "xuong-chi-tren",
+      chapterId: "c6",
+      questions: [
+        { q: "Hai xương cấu tạo nên đai vai mỗi bên là?", a: ["Xương đòn và xương bả vai", "Xương ức và xương sườn 1", "Xương cánh tay và xương quay", "Xương chậu và xương cùng"], c: 0, e: "Xương đòn phía trước, xương bả vai phía sau tạo đai vai treo chi trên." },
+        { q: "Ở tư thế giải phẫu, hai xương cẳng tay xếp vị trí thế nào?", a: ["Xương quay ở ngoài (ngón cái), xương trụ ở trong (ngón út)", "Xương trụ ở ngoài, xương quay ở trong", "Xương chày ở ngoài, xương mác ở trong", "Chỉ có một xương duy nhất"], c: 0, e: "Nhớ nhanh: 'Quay ngoài – Trụ trong'." },
+        { q: "Mỗi bàn tay người có tổng cộng bao nhiêu xương?", a: ["27 xương (8 cổ tay + 5 bàn + 14 đốt ngón)", "20 xương", "32 xương", "14 xương"], c: 0, e: "Ngón cái có 2 đốt ngón, 4 ngón còn lại mỗi ngón 3 đốt = 14 đốt ngón." },
+        { q: "Khớp nào có biên độ vận động rộng nhất nhưng cũng dễ trật nhất cơ thể?", a: ["Khớp vai (ổ chảo – cánh tay)", "Khớp khuỷu", "Khớp gối", "Khớp cổ chân"], c: 0, e: "Ổ chảo xương bả vai rất nông so với chỏm xương cánh tay lớn." },
+        { q: "Chỗ nhô ra ở mặt sau khuỷu tay khi bạn gập khuỷu là phần nào?", a: ["Mỏm khuỷu xương trụ", "Đầu dưới xương quay", "Chỏm xương cánh tay", "Mỏm cùng vai"], c: 0, e: "Mỏm khuỷu xương trụ khớp vào hố khuỷu xương cánh tay và là nơi bám cơ tam đầu." },
+      ],
+    },
+    /* ================= HỆ XƯƠNG: CHI DƯỚI ================= */
+    {
+      id: "xuong-chi-duoi",
+      title: "Đai chậu & xương chi dưới",
+      lessonId: "xuong-chi-duoi",
+      chapterId: "c6",
+      questions: [
+        { q: "Xương dài và khỏe nhất trên cơ thể người là?", a: ["Xương đùi", "Xương chày", "Xương cánh tay", "Xương chậu"], c: 0, e: "Xương đùi chịu trọng lượng và lực đòn bẩy lớn nhất khi đi, chạy, nhảy." },
+        { q: "Mỗi xương chậu người lớn do ba phần nào hợp nhất?", a: ["Xương cánh chậu, xương ngồi, xương mu", "Xương cùng, xương cụt, xương đùi", "Xương chày, xương mác, xương sên", "Xương đòn, xương ức, xương sườn"], c: 0, e: "Ba phần gặp nhau tại ổ cối nơi tiếp nhận chỏm xương đùi." },
+        { q: "Ở cẳng chân, xương nào chịu lực chính và tạo mắt cá trong?", a: ["Xương chày", "Xương mác", "Xương bánh chè", "Xương gót"], c: 0, e: "Xương chày to ở phía trong; xương mác mảnh ở phía ngoài tạo mắt cá ngoài." },
+        { q: "Xương lớn nhất trong 7 xương cổ chân tạo nên gót chân là?", a: ["Xương gót", "Xương sên", "Xương ghe", "Xương hộp"], c: 0, e: "Xương gót nhận lực qua gân Achilles và chịu trọng lực khi gót chạm đất." },
+        { q: "Xương bánh chè nằm trong gân của cơ nào?", a: ["Cơ tứ đầu đùi", "Cơ nhị đầu đùi", "Cơ mông lớn", "Cơ chày trước"], c: 0, e: "Xương bánh chè tăng cánh tay đòn cho cơ tứ đầu đùi duỗi gối." },
+      ],
+    },
+    /* ================= HỆ HÔ HẤP ================= */
+    {
+      id: "ho-hap-duong-dan",
+      title: "Đường dẫn khí hô hấp",
+      lessonId: "ho-hap-duong-dan",
+      chapterId: "c7",
+      questions: [
+        { q: "Thứ tự đúng của luồng khí hít vào?", a: ["Mũi → Hầu → Thanh quản → Khí quản → Phế quản → Phế nang", "Mũi → Thanh quản → Thực quản → Phổi", "Mũi → Khí quản → Hầu → Phế quản", "Miệng → Thực quản → Phế nang"], c: 0, e: "Khí đi qua đường dẫn khí trên rồi xuống khí quản – cây phế quản tới phế nang." },
+        { q: "Cấu trúc nào đậy thanh quản tránh sặc thức ăn khi nuốt?", a: ["Sụn nắp thanh môn", "Sụn giáp", "Ngã ba carina", "Xương xoăn mũi"], c: 0, e: "Nắp thanh môn gập xuống che lỗ thanh quản trong phản xạ nuốt." },
+        { q: "Vì sao vòng sụn khí quản có hình chữ C hở phía sau?", a: ["Để thực quản phía sau có chỗ phình ra khi nuốt thức ăn", "Vì thiếu canxi", "Để tim đập mạnh hơn", "Để máu chảy qua"], c: 0, e: "Mặt sau khí quản là màng cơ áp sát thực quản." },
+        { q: "Tại sao dị vật đường thở hay rơi vào phế quản gốc phải?", a: ["Vì phế quản phải to, ngắn và dốc hơn phế quản trái", "Vì phế quản trái bị tắc bẩm sinh", "Vì phổi phải lớn gấp đôi", "Vì dây thanh âm đẩy sang phải"], c: 0, e: "Hướng phế quản phải gần thẳng trục khí quản hơn." },
+      ],
+    },
+    {
+      id: "ho-hap-phoi-co",
+      title: "Phổi, phế nang & thông khí",
+      lessonId: "ho-hap-phoi-co",
+      chapterId: "c7",
+      questions: [
+        { q: "Số thùy của phổi phải và phổi trái lần lượt là?", a: ["Phổi phải 3 thùy, phổi trái 2 thùy", "Phổi phải 2 thùy, phổi trái 3 thùy", "Mỗi phổi 3 thùy", "Mỗi phổi 1 thùy"], c: 0, e: "Phổi trái có 2 thùy và khuyết tim để nhường chỗ cho tim." },
+        { q: "Khoang màng phổi bình thường duy trì áp suất thế nào?", a: ["Áp suất âm (thấp hơn khí quyển)", "Áp suất dương rất cao", "Chứa đầy không khí tự do", "Luôn bằng 0"], c: 0, e: "Áp suất âm giữ phổi luôn áp sát thành ngực và nở theo lồng ngực." },
+        { q: "Chất surfactant trong phế nang có tác dụng gì?", a: ["Giảm sức căng bề mặt giúp phế nang không xẹp", "Tạo đờm nhầy ở mũi", "Vận chuyển CO₂ trong máu", "Co cơ hoành"], c: 0, e: "Surfactant giúp các phế nang nhỏ ổn định khi thở ra." },
+        { q: "Động tác hít vào bình thường chủ yếu nhờ sự co của?", a: ["Cơ hoành và các cơ liên sườn ngoài", "Cơ thẳng bụng", "Cơ mông lớn", "Cơ ức-đòn-chũm khi ngủ"], c: 0, e: "Hít vào là chủ động; thở ra khi nghỉ là thụ động nhờ tính đàn hồi của phổi." },
+      ],
+    },
+    /* ================= HỆ TIÊU HÓA ================= */
+    {
+      id: "tieu-hoa-ong",
+      title: "Miệng, thực quản & dạ dày",
+      lessonId: "tieu-hoa-ong",
+      chapterId: "c8",
+      questions: [
+        { q: "Nước bọt chứa enzyme nào bắt đầu tiêu hóa tinh bột?", a: ["Amylase", "Pepsin", "Lipase tụy", "Trypsin"], c: 0, e: "Amylase nước bọt thủy phân tinh bột thành maltose." },
+        { q: "Các vùng chính của dạ dày theo thứ tự từ trên xuống là?", a: ["Tâm vị → Đáy vị → Thân vị → Hang & Môn vị", "Môn vị → Thân vị → Tâm vị", "Đáy vị → Tâm vị → Tá tràng", "Hồi tràng → Tâm vị → Môn vị"], c: 0, e: "Thực quản nối tâm vị; cuối dạ dày là môn vị nối tá tràng." },
+        { q: "Dịch vị dạ dày có thành phần nào diệt khuẩn và hoạt hóa pepsinogen?", a: ["Axit HCl (pH ~1,5–2)", "Muối mật", "Bicarbonat", "Insulin"], c: 0, e: "Môi trường axit mạnh tiêu diệt phần lớn vi sinh vật và kích hoạt pepsin tiêu đạm." },
+        { q: "Cơ thắt thực quản dưới có vai trò gì?", a: ["Ngăn dịch axit dạ dày trào ngược lên thực quản", "Đẩy phân xuống trực tràng", "Bơm mật vào tá tràng", "Hấp thu vitamin B12"], c: 0, e: "Nằm ở vùng tâm vị nơi thực quản xuyên qua cơ hoành vào dạ dày." },
+      ],
+    },
+    {
+      id: "tieu-hoa-ruot",
+      title: "Ruột non, ruột già & hấp thu",
+      lessonId: "tieu-hoa-ruot",
+      chapterId: "c8",
+      questions: [
+        { q: "Ba đoạn của ruột non lần lượt từ trên xuống dưới là?", a: ["Tá tràng → Hỗng tràng → Hồi tràng", "Hỗng tràng → Tá tràng → Hồi tràng", "Manh tràng → Kết tràng → Trực tràng", "Tâm vị → Tá tràng → Manh tràng"], c: 0, e: "Tá tràng (~25 cm) nhận mật–tụy, tiếp đến hỗng tràng và hồi tràng." },
+        { q: "Cấu trúc nào làm tăng diện tích hấp thu của ruột non lên hàng trăm lần?", a: ["Nếp vòng, nhung mao và vi nhung mao", "Các sụn chữ C", "Nếp gấp thanh âm", "Các vòng van tĩnh mạch"], c: 0, e: "Nhờ ba cấp độ gấp nếp mà diện tích hấp thu đạt ~200–250 m²." },
+        { q: "Chức năng chính của ruột già là gì?", a: ["Tái hấp thu nước, điện giải và tạo phân thải ra ngoài", "Tiêu hóa chính protein bằng HCl", "Tiết insulin", "Trao đổi khí O₂"], c: 0, e: "Ruột già hấp thu phần nước còn lại và nhờ vi khuẩn cộng sinh tổng hợp vitamin K, nhóm B." },
+        { q: "Ruột thừa bám vào đoạn nào của ruột già?", a: ["Manh tràng", "Kết tràng ngang", "Trực tràng", "Tá tràng"], c: 0, e: "Manh tràng nằm ở hố chậu phải, ngay dưới van hồi–manh tràng." },
+      ],
+    },
+    {
+      id: "tieu-hoa-tuyen",
+      title: "Gan, túi mật & tuyến tụy",
+      lessonId: "tieu-hoa-tuyen",
+      chapterId: "c8",
+      questions: [
+        { q: "Muối mật do gan tạo ra giúp tiêu hóa nhóm chất nào?", a: ["Chất béo (nhũ tương hóa lipid)", "Tinh bột", "Cellulose", "Vitamin C"], c: 0, e: "Muối mật chia giọt mỡ lớn thành hạt nhỏ để enzyme lipase cắt." },
+        { q: "Cơ quan nào dự trữ và cô đặc dịch mật trước khi tống xuống tá tràng?", a: ["Túi mật", "Lách", "Thận", "Tuyến tụy"], c: 0, e: "Túi mật nằm áp mặt dưới gan, co bóp tống mật qua ống mật chủ khi ăn bữa có mỡ." },
+        { q: "Hai hormone do đảo tụy tiết vào máu điều hòa đường huyết là?", a: ["Insulin (hạ đường huyết) và Glucagon (tăng đường huyết)", "Adrenalin và Thyroxin", "Pepsin và Amylase", "Renin và Erythropoietin"], c: 0, e: "Đây là chức năng nội tiết của tuyến tụy." },
+        { q: "Gan nằm chủ yếu ở vùng nào của ổ bụng?", a: ["Hạ sườn phải và thượng vị, ngay dưới cơ hoành", "Hố chậu trái", "Sau phúc mạc cạnh cột sống thắt lưng", "Trong lồng ngực bên trái"], c: 0, e: "Gan là tạng đặc lớn nhất ổ bụng (~1,5 kg)." },
+      ],
+    },
+    /* ================= THẦN KINH & TIẾT NIỆU ================= */
+    {
+      id: "than-kinh-trung-uong",
+      title: "Não bộ & tủy sống",
+      lessonId: "than-kinh-trung-uong",
+      chapterId: "c9",
+      questions: [
+        { q: "Mỗi bán cầu đại não chia làm bốn thùy chính nào?", a: ["Trán, Đỉnh, Thái dương, Chẩm", "Trên, Giữa, Dưới, Sau", "Cổ, Ngực, Thắt lưng, Cùng", "Nhĩ, Thất, Vành, Phổi"], c: 0, e: "Thùy trán vận động–tư duy, đỉnh cảm giác, thái dương thính giác, chẩm thị giác." },
+        { q: "Phần não nào điều hòa thăng bằng và phối hợp động tác tinh tế?", a: ["Tiểu não", "Thùy chẩm", "Tuyến yên", "Thể chai"], c: 0, e: "Tiểu não nằm sau cầu và hành não, giữ dáng điệu và phối hợp vận động." },
+        { q: "Trung tâm điều hòa nhịp tim và hô hấp tự động nằm ở đâu?", a: ["Hành não (thuộc thân não)", "Thùy trán", "Thể chai", "Xương đỉnh"], c: 0, e: "Thân não (đặc biệt hành não) chứa các trung khu sinh tồn tim mạch và hô hấp." },
+        { q: "Tủy sống ở người trưởng thành kéo dài từ lỗ chẩm đến ngang mức đốt sống nào?", a: ["L1–L2 (thắt lưng trên)", "S5 (xương cùng)", "T1 (ngực 1)", "C7 (cổ 7)"], c: 0, e: "Tủy sống dừng ở ngang L1–L2, dưới đó là chùm đuôi ngựa." },
+      ],
+    },
+    {
+      id: "tiet-nieu-than",
+      title: "Thận & đường tiết niệu",
+      lessonId: "tiet-nieu-than",
+      chapterId: "c9",
+      questions: [
+        { q: "Đơn vị cấu tạo lọc máu cơ bản của thận là?", a: ["Nephron (~1 triệu mỗi thận)", "Phế nang", "Tế bào Kupffer", "Nhung mao"], c: 0, e: "Mỗi nephron gồm tiểu thể thận (cầu thận + bao Bowman) và hệ ống thận." },
+        { q: "Mỗi ngày hai thận lọc khoảng 180 lít dịch nhưng chỉ thải ~1,5 lít nước tiểu vì?", a: ["Hơn 99% nước và chất cần thiết được ống thận tái hấp thu về máu", "Bàng quang làm bốc hơi nước", "Mồ hôi thải hết phần còn lại", "Thận chỉ hoạt động 10 phút/ngày"], c: 0, e: "Ống lượn gần, quai Henle, ống lượn xa tái hấp thu chọn lọc lại nước, glucose, ion." },
+        { q: "Thứ tự các cơ quan đường dẫn niệu từ thận ra ngoài?", a: ["Bể thận → Niệu quản → Bàng quang → Niệu đạo", "Niệu quản → Bể thận → Niệu đạo → Bàng quang", "Bàng quang → Niệu quản → Niệu đạo", "Cầu thận → Niệu đạo → Bàng quang"], c: 0, e: "Hai niệu quản đưa nước tiểu từ bể thận xuống bàng quang dự trữ." },
+        { q: "Ngoài lọc máu, thận còn tiết hormone erythropoietin có tác dụng gì?", a: ["Kích thích tủy xương tạo hồng cầu", "Tiêu hóa protein", "Tăng nhịp tim tức thì", "Gây co đồng tử"], c: 0, e: "Người suy thận mạn dễ thiếu máu do giảm tiết erythropoietin." },
+      ],
+    },
   ],
 };

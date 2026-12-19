@@ -60,20 +60,33 @@ window.Organs3D = (function () {
     },
   ];
 
+  function getItems() {
+    if (window.Store && window.Store.getModelsLibrary) {
+      return window.Store.getModelsLibrary().filter((m) => m.visible !== false);
+    }
+    return ITEMS;
+  }
+
   function html() {
+    const items = getItems();
+    const user = window.Store.currentUser();
+    if (items.length && !items.some((x) => x.key === current)) current = items[0].key;
     return `
     <div class="page-head reveal">
       <span class="page-kicker">Mô hình .glb thật</span>
-      <h1 class="page-title">Thư viện cơ quan 3D</h1>
-      <p class="page-desc">Bảy mô hình do nhóm dự án cung cấp (thư viện model “Model GP”), render bằng Three.js r128.
-      Kéo để xoay, cuộn để phóng to. Với các lưới chỉ có một mesh hợp nhất, trang mô tả chức năng bằng chữ thay vì gán nhãn
-      giả lên từng cấu trúc.</p>
+      <div class="flex-between" style="gap:12px;">
+        <h1 class="page-title" style="margin-bottom:0;">Thư viện cơ quan 3D</h1>
+        ${user && user.role === "admin" ? '<a class="btn btn-ghost btn-sm" href="#/quan-tri">⚙ Quản lý thư viện mô hình</a>' : ""}
+      </div>
+      <p class="page-desc" style="margin-top:10px;">Hiện có <b>${items.length}</b> mô hình giải phẫu đang mở trong thư viện (nạp trực tiếp từ tệp <code>.glb</code>, render bằng Three.js r128).
+      Kéo để xoay, cuộn để phóng to.</p>
     </div>
+    ${items.length ? `
     <div class="org-layout reveal">
       <div class="org-picker" role="tablist" aria-label="Chọn cơ quan">
-        ${ITEMS.map((it) => `
+        ${items.map((it) => `
           <button class="org-tab${it.key === current ? " active" : ""}" role="tab" aria-selected="${it.key === current}" data-org="${it.key}">
-            <span class="ot-ico">${it.icon}</span><span class="ot-name">${esc(it.name)}</span><span class="ot-size">${it.size}</span>
+            <span class="ot-ico">${it.icon}</span><span class="ot-name">${esc(it.name)}</span><span class="ot-size">${esc(it.size)}</span>
           </button>`).join("")}
       </div>
       <div class="org-main">
@@ -94,26 +107,26 @@ window.Organs3D = (function () {
         </div>
         <div class="card org-info" id="orgInfo"></div>
       </div>
-    </div>`;
+    </div>` : `<div class="card empty-state reveal"><span class="empty-icon">🧬</span>Quản trị viên hiện đang ẩn toàn bộ mô hình trong thư viện.</div>`}`;
   }
 
   function renderInfo(it) {
     const el = document.getElementById("orgInfo");
     if (!el) return;
-    const lesson = window.Store.getLesson(it.lesson);
+    const lesson = it.lesson ? window.Store.getLesson(it.lesson) : null;
     el.innerHTML = `
       <h3 style="font-size:1.05rem;margin-bottom:8px;">${it.icon} ${esc(it.name)}</h3>
       <p class="org-desc">${esc(it.desc)}</p>
-      <ul class="org-facts">${it.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+      ${it.facts && it.facts.length ? `<ul class="org-facts">${it.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
       <div class="org-meta">
-        <span class="chip">📦 ${esc(it.file)} · ${it.size}</span>
+        <span class="chip">📦 ${esc(it.file)} · ${esc(it.size)}</span>
         <span class="chip">🧬 Lưới tĩnh, không có hoạt hình bơm</span>
         ${lesson ? `<a class="btn btn-primary btn-sm" href="#/bai-hoc/${it.lesson}">Bài học liên quan: ${esc(lesson.name)}</a>` : ""}
       </div>`;
   }
 
   async function load(key, forceHeavy) {
-    const it = ITEMS.filter((x) => x.key === key)[0];
+    const it = getItems().filter((x) => x.key === key)[0];
     const host = document.getElementById("orgHost");
     const loading = document.getElementById("orgLoading");
     const errBox = document.getElementById("orgError");
@@ -136,9 +149,9 @@ window.Organs3D = (function () {
         if (errBox) {
           errBox.hidden = false;
           document.getElementById("orgErrorText").textContent =
-            "File 45 MB / 1,57 triệu tam giác khá nặng trên thiết bị nhỏ hoặc di động.";
+            "File nặng (>30 MB) có thể tải chậm trên thiết bị nhỏ hoặc di động.";
           if (retryBtn) {
-            retryBtn.textContent = "Vẫn tải mô hình (45 MB)";
+            retryBtn.textContent = "Vẫn tải mô hình";
             retryBtn.onclick = () => load(current, true);
           }
         }
@@ -148,10 +161,11 @@ window.Organs3D = (function () {
         retryBtn.textContent = "Thử lại";
         retryBtn.onclick = () => load(current, true);
       }
+      const autoSpin = window.Store && window.Store.getSystemConfig ? window.Store.getSystemConfig().autoRotate3D !== false : true;
       viewer = E().createViewer(host, {
         camPos: [0.6, 0.5, it.heavy ? 12 : 7.6], target: [0, it.centerY || 0, 0],
         minDist: it.heavy ? 5 : 3.5, maxDist: it.heavy ? 26 : 16,
-        autoRotate: true, autoRotateSpeed: 0.8, particleCount: 70, fov: 45,
+        autoRotate: autoSpin, autoRotateSpeed: 0.8, particleCount: 70, fov: 45,
       });
       await M().attach(viewer, it.key, { height: it.height, centerY: it.centerY || 0, roughness: it.roughness });
       /* người dùng đổi tab khi model đang tải dở → viewer đã bị huỷ */

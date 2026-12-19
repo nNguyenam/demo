@@ -748,6 +748,9 @@ button { font-family: inherit; }
   font-size: 0.85rem; color: var(--muted);
 }
 .footer-note { font-size: 0.78rem; color: var(--faint); margin: 6px 0 0; max-width: 620px; }
+.blood-model-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.blood-model-gallery .ill3d-info { min-height: 48px; }
+@media (max-width: 900px) { .blood-model-gallery { grid-template-columns: 1fr; } }
 .footer-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; font-size: 0.8rem; }
 
 /* ================= TOAST ================= */
@@ -1294,3 +1297,171 @@ kbd {
 .td-promo-organ { border-color: rgba(52, 211, 153, 0.35); background: linear-gradient(120deg, rgba(52, 211, 153, 0.1), rgba(251, 191, 36, 0.07) 60%, rgba(79, 124, 255, 0.1)); }
 .td-promo-organ .td-promo-icon { color: var(--cyan); filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.55)); }
 .td-promo-text p code { font-size: 0.78rem; color: var(--cyan); }
+
+/* ================= QUẢN TRỊ VIÊN & ĐĂNG KÝ ĐA DẠNG ================= */
+.main-nav a { white-space: nowrap; padding: 7px 10px; font-size: 0.86rem; }
+.nav-admin { border: 1px dashed rgba(192, 132, 252, 0.55); color: #e9d5ff !important; }
+.nav-admin.active { background: linear-gradient(135deg, rgba(192, 132, 252, 0.22), rgba(56, 189, 248, 0.18)); }
+.user-chip { text-decoration: none; color: inherit; transition: border-color 0.2s, background 0.2s; }
+.user-chip:hover { border-color: var(--cyan); background: var(--surface2); text-decoration: none; }
+.user-avatar.avatar-admin { background: linear-gradient(135deg, #9333ea, #38bdf8); }
+.user-chip .role-tag-admin { color: #d8b4fe; font-weight: 600; }
+.user-chip .role-tag-student { color: var(--cyan); }
+.system-banner-box { margin-bottom: 18px; }
+
+.auth-wrap-wide { max-width: 680px; }
+.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.req { color: var(--red); }
+.field-hint { display: block; margin-top: 5px; font-size: 0.75rem; color: var(--muted); }
+.pass-field { position: relative; display: flex; align-items: center; }
+.pass-field input { padding-right: 42px; }
+.pass-toggle {
+  position: absolute; right: 8px; background: none; border: none; color: var(--muted);
+  cursor: pointer; font-size: 1rem; padding: 4px 6px; border-radius: 6px;
+}
+.pass-toggle:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+.role-picker-3 { grid-template-columns: repeat(3, 1fr); }
+.level-pills { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
+.level-pill { position: relative; flex: 1; min-width: 90px; }
+.level-pill input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.level-pill span {
+  display: block; text-align: center; padding: 9px 10px; border-radius: 9px;
+  border: 1.5px solid var(--line); background: var(--bg1); font-size: 0.82rem; font-weight: 600;
+  color: var(--muted); transition: border-color 0.2s, background 0.2s, color 0.2s; cursor: pointer;
+}
+.level-pill input:checked + span { border-color: var(--cyan); background: rgba(56, 189, 248, 0.12); color: var(--text); }
+.agree-check {
+  display: flex; align-items: flex-start; gap: 10px; margin: 4px 0 6px;
+  font-size: 0.82rem; color: var(--muted); cursor: pointer;
+}
+.agree-check input { width: auto; margin-top: 3px; accent-color: var(--cyan); }
+.demo-btn-group { display: flex; gap: 6px; flex-shrink: 0; }
+
+.admin-promo {
+  border-color: rgba(192, 132, 252, 0.45);
+  background: linear-gradient(120deg, rgba(147, 51, 234, 0.14), rgba(56, 189, 248, 0.09));
+}
+.admin-tabs button.active {
+  border-color: #c084fc;
+  background: rgba(192, 132, 252, 0.14);
+}
+.row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.status-pill {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 0.74rem; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+}
+.status-active { color: #34d399; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); }
+.status-locked { color: #fb7185; background: rgba(255, 77, 94, 0.12); border: 1px solid rgba(255, 77, 94, 0.35); }
+.status-soon { color: #fbbf24; background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.35); }
+.sys-preview-dot { display: inline-flex; align-items: center; gap: 8px; }
+.color-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.settings-toggles { display: flex; flex-direction: column; gap: 14px; }
+.switch-row {
+  display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 0.88rem;
+}
+.switch-row input { width: auto; margin-top: 3px; accent-color: var(--cyan); flex-shrink: 0; }
+.chip-purple { color: #e9d5ff; border-color: rgba(192, 132, 252, 0.45); background: rgba(192, 132, 252, 0.12); }
+
+/* ================= CHƯƠNG TRÌNH HỌC & SƠ ĐỒ SVG TƯƠNG TÁC ================= */
+.chapter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.svg-inter {
+  background: var(--bg1); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px; display: flex; flex-direction: column; gap: 12px;
+}
+.svg-inter-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.svg-inter-badge {
+  font-size: 0.78rem; font-weight: 700; color: var(--cyan);
+  background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 4px 10px; border-radius: 999px;
+}
+.svg-inter-stage {
+  background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.06), rgba(7, 13, 24, 0.85));
+  border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: 10px;
+  display: grid; place-items: center;
+}
+.svg-inter-stage svg { width: 100%; max-width: 520px; height: auto; display: block; }
+.svg-part { cursor: pointer; pointer-events: bounding-box; transition: filter 0.2s, opacity 0.2s; outline: none; }
+.svg-part:hover { filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.75)) brightness(1.15); }
+.svg-part:focus-visible { filter: drop-shadow(0 0 10px #38bdf8); }
+.svg-part.active { filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.95)) brightness(1.22); }
+.svg-part-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.svg-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--text); font-size: 0.78rem; font-weight: 600; font-family: inherit;
+  cursor: pointer; transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.svg-chip:hover { border-color: var(--sc, var(--cyan)); transform: translateY(-1px); }
+.svg-chip.active {
+  border-color: var(--sc, var(--cyan));
+  background: color-mix(in srgb, var(--sc, var(--cyan)) 18%, transparent);
+}
+.svg-chip-num {
+  width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 0.68rem; font-weight: 800; background: rgba(255, 255, 255, 0.08);
+}
+.svg-inter-info {
+  background: rgba(13, 21, 38, 0.9); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem;
+}
+
+/* ================= FLASHCARD THẺ LẬT ================= */
+.fc-decks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.fc-deck-btn { border-radius: 999px; }
+.fc-deck-btn.active {
+  border-color: var(--dc, var(--cyan));
+  background: color-mix(in srgb, var(--dc, var(--cyan)) 16%, transparent);
+  color: var(--text);
+}
+.fc-count {
+  font-size: 0.72rem; opacity: 0.8; background: rgba(255, 255, 255, 0.08);
+  padding: 1px 7px; border-radius: 999px; margin-left: 2px;
+}
+.fc-toolbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  flex-wrap: wrap; padding: 12px 16px; margin-bottom: 20px;
+}
+.fc-stage-wrap { max-width: 720px; margin: 0 auto; }
+.fc-meta-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+.fc-card-scene { perspective: 1300px; }
+.fc-card {
+  position: relative; width: 100%; min-height: 395px; cursor: pointer;
+  transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  outline: none;
+}
+.fc-card.flipped { transform: rotateY(180deg); }
+.fc-card:focus-visible .fc-face { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.fc-face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: var(--radius); border: 1.5px solid color-mix(in srgb, var(--fcc, var(--cyan)) 45%, var(--line));
+  background: radial-gradient(circle at 20% 0%, color-mix(in srgb, var(--fcc, var(--cyan)) 16%, transparent), transparent 60%), var(--surface);
+  padding: 28px 30px; display: flex; flex-direction: column; justify-content: center;
+  box-shadow: 0 20px 50px rgba(3, 7, 18, 0.55);
+}
+.fc-front { align-items: center; text-align: center; gap: 12px; }
+.fc-face-kicker {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  color: var(--fcc, var(--cyan));
+}
+.fc-title { font-size: clamp(1.4rem, 3vw, 1.95rem); margin: 0; line-height: 1.25; }
+.fc-hint { color: var(--muted); font-size: 0.95rem; margin: 0; max-width: 480px; }
+.fc-prompt-pill {
+  margin-top: 12px; font-size: 0.78rem; color: var(--muted);
+  border: 1px dashed var(--line); padding: 6px 14px; border-radius: 999px;
+}
+.fc-back { transform: rotateY(180deg); justify-content: space-between; gap: 12px; overflow-y: auto; }
+.fc-back-title { font-size: 1.15rem; margin: 0; color: var(--fcc, var(--cyan)); }
+.fc-back-grid { display: flex; flex-direction: column; gap: 10px; }
+.fc-back-block {
+  background: rgba(7, 13, 24, 0.55); border: 1px solid var(--line-soft);
+  border-radius: 10px; padding: 10px 13px;
+}
+.fc-back-block b { display: block; font-size: 0.78rem; color: var(--cyan); margin-bottom: 3px; }
+.fc-back-block p { margin: 0; font-size: 0.9rem; line-height: 1.48; }
+.fc-back-tip {
+  font-size: 0.84rem; color: #fde68a; background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.25); border-radius: 10px; padding: 9px 12px;
+}
+.fc-back-footer { display: flex; justify-content: flex-end; }
+.fc-controls { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.fc-mini-card.known { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.04); }

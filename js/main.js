@@ -24,35 +24,68 @@ window.App = (function () {
     }, 3600);
   }
 
+  /* ---------- Cấu hình hệ thống (tên, thông báo) ---------- */
+  function applySystemConfig() {
+    const cfg = window.Store.getSystemConfig();
+    const brandText = document.querySelector(".brand-text");
+    if (brandText) {
+      const name = cfg.siteName || "AnatomAR";
+      const sub = cfg.siteSub || "Giải phẫu hệ tuần hoàn";
+      if (name === "AnatomAR") {
+        brandText.innerHTML = `<span>Anatom<span class="brand-accent">AR</span></span><small class="brand-sub">${window.Views.esc(sub)}</small>`;
+      } else {
+        brandText.innerHTML = `<span>${window.Views.esc(name)}</span><small class="brand-sub">${window.Views.esc(sub)}</small>`;
+      }
+    }
+  }
+  function systemBannerHTML() {
+    const cfg = window.Store.getSystemConfig();
+    if (!cfg.bannerEnabled || !cfg.bannerText) return "";
+    const cls = cfg.bannerType === "warn" ? "notice-warn" : "notice-info";
+    const ico = cfg.bannerType === "warn" ? "⚠️" : "📢";
+    return `<div class="notice ${cls} system-banner-box"><span class="notice-icon">${ico}</span><span>${window.Views.esc(cfg.bannerText)}</span></div>`;
+  }
+
   /* ---------- Khu vực tài khoản trên header ---------- */
+  function roleLabel(role) {
+    if (role === "admin") return "Quản trị viên";
+    if (role === "teacher") return "Giảng viên";
+    return "Sinh viên";
+  }
   function renderUserArea() {
     const user = window.Store.currentUser();
     const area = document.getElementById("userArea");
     const teacherLink = document.getElementById("navTeacher");
+    const adminLink = document.getElementById("navAdmin");
+    const cfg = window.Store.getSystemConfig();
     if (user) {
       const initials = user.name.trim().split(/\s+/).slice(-2).map((w) => w[0]).join("").toUpperCase();
+      const tipParts = [user.email, user.code, user.className, user.university].filter(Boolean);
+      const tagClass = user.role === "admin" ? "role-tag role-tag-admin" : user.role === "teacher" ? "role-tag" : "role-tag role-tag-student";
       area.innerHTML = `
-        <span class="user-chip" title="${user.email}">
-          <span class="user-avatar">${initials}</span>
+        <a class="user-chip" href="${user.role === "admin" ? "#/quan-tri" : user.role === "teacher" ? "#/giang-vien" : "#/tien-do"}" title="${window.Views.esc(tipParts.join(" · "))}">
+          <span class="user-avatar ${user.role === "admin" ? "avatar-admin" : ""}">${initials}</span>
           <span class="user-meta">
             <span class="user-name">${window.Views.esc(user.name)}</span>
-            <span class="role-tag">${user.role === "teacher" ? "Giảng viên" : "Sinh viên"}</span>
+            <span class="${tagClass}">${roleLabel(user.role)}${user.code ? ` · ${window.Views.esc(user.code)}` : ""}</span>
           </span>
-        </span>
+        </a>
         <button class="btn btn-ghost btn-sm" id="btnLogout">Thoát</button>`;
       document.getElementById("btnLogout").addEventListener("click", () => {
         window.Store.logout();
         onAuthChange();
         toast("Đã đăng xuất. Hẹn gặp lại!", "warn");
-        if (location.hash.startsWith("#/giang-vien")) location.hash = "#/";
+        if (location.hash.startsWith("#/giang-vien") || location.hash.startsWith("#/quan-tri")) location.hash = "#/";
         else rerender();
       });
-      teacherLink.hidden = user.role !== "teacher";
+      if (teacherLink) teacherLink.hidden = user.role !== "teacher";
+      if (adminLink) adminLink.hidden = user.role !== "admin";
     } else {
       area.innerHTML = `
-        <a class="btn btn-ghost btn-sm" href="#/dang-ky">Đăng ký</a>
+        ${cfg.allowRegistration ? '<a class="btn btn-ghost btn-sm" href="#/dang-ky">Đăng ký</a>' : ""}
         <a class="btn btn-primary btn-sm" href="#/dang-nhap">Đăng nhập</a>`;
-      teacherLink.hidden = true;
+      if (teacherLink) teacherLink.hidden = true;
+      if (adminLink) adminLink.hidden = true;
     }
   }
   function onAuthChange() {
@@ -101,7 +134,7 @@ window.App = (function () {
       crumb: () => [HOME, ["Cơ thể người 3D"]] },
     { re: /^\/co-quan-3d$/, nav: "organs3d", render: () => window.Organs3D.render(), mount: () => window.Organs3D.mount(),
       crumb: () => [HOME, ["Thư viện cơ quan 3D"]] },
-    { re: /^\/bai-hoc$/, nav: "lessons", render: () => window.Views.lessons(),
+    { re: /^\/bai-hoc$/, nav: "lessons", render: () => window.Views.lessons(), mount: () => window.Views.mountLessonsList(),
       crumb: () => [HOME, ["Bài học"]] },
     { re: /^\/bai-hoc\/([\w-]+)$/, nav: "lessons", render: (m) => window.Views.lessonDetail(m[1]), mount: (m) => window.Views.mountLesson(m[1]),
       title: (m) => { const l = window.Store.getLesson(m[1]); return l ? l.name : "Bài học"; },
@@ -113,6 +146,8 @@ window.App = (function () {
       } },
     { re: /^\/luyen-tap$/, nav: "practice", render: () => window.Quiz.renderList(),
       crumb: () => [HOME, ["Luyện tập"]] },
+    { re: /^\/flashcard$/, nav: "flashcard", render: () => window.Flashcards.render(), mount: () => window.Flashcards.mount(),
+      title: () => "Flashcard ôn nhanh", crumb: () => [HOME, ["Flashcard"]] },
     { re: /^\/luyen-tap\/([\w-]+)$/, nav: "practice", render: (m) => window.Quiz.renderStart(m[1]), mount: () => window.Quiz.mountStart(),
       title: (m) => { const set = window.Quiz.getSet(m[1]); return set ? "Luyện tập: " + set.title : "Luyện tập"; },
       crumb: (m) => {
@@ -127,6 +162,8 @@ window.App = (function () {
       title: () => "Đăng ký", crumb: () => [HOME, ["Đăng ký"]] },
     { re: /^\/giang-vien$/, nav: "teacher", render: () => window.AuthViews.teacher(), mount: () => window.AuthViews.mountTeacher(),
       crumb: () => [HOME, ["Khu vực giảng viên"]] },
+    { re: /^\/quan-tri$/, nav: "admin", render: () => window.AdminViews.render(), mount: () => window.AdminViews.mount(),
+      title: () => "Quản trị hệ thống", crumb: () => [HOME, ["Quản trị hệ thống"]] },
     { re: /^\/gioi-thieu$/, nav: "about", render: () => window.Views.about(),
       crumb: () => [HOME, ["Giới thiệu"]] },
   ];
@@ -169,6 +206,7 @@ window.App = (function () {
   function renderPage() {
     /* Dọn trạng thái trang cũ */
     window.Quiz.cleanup();
+    if (window.Flashcards) window.Flashcards.cleanup();
     window.Illustrations3D.disposeAll();
     window.MapView.dispose();
     window.Heart3D.dispose();
@@ -179,11 +217,26 @@ window.App = (function () {
     const found = currentRoute();
     if (!found) {
       app.innerHTML = `<div class="empty-state"><span class="empty-icon">🧭</span>
-        Trang không tồn tại. <a href="#/">Về trang chủ</a></div>`;
+        <strong>404 — Trang không tồn tại.</strong> <a href="#/">Về trang chủ</a></div>`;
       setActiveNav("");
       return;
     }
-    app.innerHTML = crumbsHTML(found.route, found.match) + found.route.render(found.match);
+
+    /* Bảo vệ phân quyền theo vai trò */
+    const curUser = window.Store.currentUser();
+    if (found.route.nav === "teacher" && (!curUser || (curUser.role !== "teacher" && curUser.role !== "admin"))) {
+      app.innerHTML = `<div class="empty-state"><span class="empty-icon">🔒</span>
+        <strong>403 — Không có quyền truy cập.</strong> Trang này chỉ dành cho Giảng viên. <a href="#/dang-nhap">Đăng nhập</a> hoặc <a href="#/">Về trang chủ</a></div>`;
+      setActiveNav("");
+      return;
+    }
+    if (found.route.nav === "admin" && (!curUser || curUser.role !== "admin")) {
+      app.innerHTML = `<div class="empty-state"><span class="empty-icon">🛡️</span>
+        <strong>403 — Không có quyền truy cập.</strong> Trang này chỉ dành cho Quản trị viên. <a href="#/dang-nhap">Đăng nhập</a> hoặc <a href="#/">Về trang chủ</a></div>`;
+      setActiveNav("");
+      return;
+    }
+    app.innerHTML = systemBannerHTML() + crumbsHTML(found.route, found.match) + found.route.render(found.match);
     bindCrumbBack();
     if (found.route.mount) found.route.mount(found.match);
     window.Illustrations3D.mountAll(app);
@@ -195,13 +248,14 @@ window.App = (function () {
     app.classList.add("page-enter");
     window.scrollTo({ top: 0 });
     const t = found.route.title ? found.route.title(found.match) : pageTitle(found.route.nav);
-    document.title = t + " · AnatomAR";
+    const siteName = window.Store.getSystemConfig().siteName || "AnatomAR";
+    document.title = t + " · " + siteName;
   }
   function pageTitle(navKey) {
     return {
       home: "Trang chủ", systems: "Học theo hệ cơ quan", map: "Bản đồ hệ tuần hoàn",
-      heart3d: "Tim 3D", body3d: "Cơ thể người 3D", organs3d: "Thư viện cơ quan 3D", lessons: "Bài học", practice: "Luyện tập", progress: "Tiến độ học tập",
-      teacher: "Khu vực giảng viên", about: "Giới thiệu",
+      heart3d: "Tim 3D", body3d: "Cơ thể người 3D", organs3d: "Thư viện cơ quan 3D", lessons: "Bài học", flashcard: "Flashcard ôn nhanh", practice: "Luyện tập", progress: "Tiến độ học tập",
+      teacher: "Khu vực giảng viên", admin: "Quản trị hệ thống", about: "Giới thiệu",
     }[navKey] || "AnatomAR";
   }
   function setActiveNav(key) {
@@ -229,8 +283,10 @@ window.App = (function () {
 
   /* ---------- Khởi động ---------- */
   window.addEventListener("hashchange", renderPage);
+  if (window.Store.loadMockDb) window.Store.loadMockDb();
+  applySystemConfig();
   renderUserArea();
   renderPage();
 
-  return { toast, rerender, onAuthChange };
+  return { toast, rerender, onAuthChange, applySystemConfig };
 })();

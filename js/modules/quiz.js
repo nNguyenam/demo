@@ -113,11 +113,24 @@ window.Quiz = (function () {
   function renderStart(setId) {
     const set = getSet(setId);
     if (!set) return notFound();
+    const cfg = window.Store.getSystemConfig();
+    if (!window.Store.currentUser() && cfg.allowGuestQuiz === false) {
+      return `
+      <div class="auth-wrap"><div class="card auth-card reveal visible">
+        <h1>Yêu cầu đăng nhập 🔒</h1>
+        <p class="auth-sub">Quản trị viên đã bật chế độ yêu cầu đăng nhập trước khi làm bài trắc nghiệm.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="#/dang-nhap">Đăng nhập ngay</a>
+          <a class="btn btn-ghost" href="#/luyen-tap">Quay lại</a>
+        </div>
+      </div></div>`;
+    }
     const n = set.questions.length;
-    const defaultLen = set.mixed ? Math.min(20, n) : Math.min(20, n);
+    const targetCount = Number(cfg.defaultQuizCount) || 20;
+    const defaultLen = Math.min(targetCount, n);
     startCfg = { setId, len: defaultLen };
     const best = window.Store.bestScore(set.id);
-    const lens = [...new Set([10, 20, n].filter((x) => x <= n && x > 0))].sort((a, b) => a - b);
+    const lens = [...new Set([10, 15, 20, n].filter((x) => x <= n && x > 0))].sort((a, b) => a - b);
     const lessonLink = set.lessonId ? `<a class="btn btn-ghost" href="#/bai-hoc/${set.lessonId}">Đọc bài học trước</a>` : "";
     return `
     <div class="quiz-shell">

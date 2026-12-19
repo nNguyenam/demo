@@ -26,6 +26,8 @@ window.Views = (function () {
   /* ================= TRANG CHỦ ================= */
   function home() {
     const totalQ = window.DATA_QUESTIONS.sets.reduce((n, s) => n + s.questions.length, 0);
+    const totalLessons = orderedLessons().length;
+    const totalChapters = D().chapters.filter((c) => c.lessons.length).length;
     const next = nextUnread();
     const nextLesson = next ? lessonById(next) : null;
     const user = window.Store.currentUser();
@@ -35,19 +37,19 @@ window.Views = (function () {
     <section class="hero">
       <div class="reveal visible">
         <span class="page-kicker">CSE122 · Học liệu giải phẫu nhập môn</span>
-        <h1 class="hero-title">Học hệ tuần hoàn<br><span class="hl-red">sống động</span> từng <span class="hl-blue">nhịp đập</span></h1>
-        <p class="hero-desc">AnatomAR giúp sinh viên y khoa mới bắt đầu nhận biết tim, mạch máu và đường đi của máu
-        qua bản đồ cơ thể tương tác, bài học ngắn có cấu trúc và trắc nghiệm chấm ngay kèm giải thích.</p>
+        <h1 class="hero-title">Học giải phẫu người<br><span class="hl-red">sống động</span> từng <span class="hl-blue">hệ cơ quan</span></h1>
+        <p class="hero-desc">AnatomAR giúp sinh viên y khoa &amp; kỹ thuật nắm vững hệ tuần hoàn, toàn bộ nhóm cơ, 206 xương, hệ hô hấp, tiêu hóa, thần kinh và tiết niệu
+        qua mô hình 3D thật, sơ đồ SVG tương tác, Flashcard lật thẻ và trắc nghiệm chấm ngay.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#/bai-hoc/${next || "tong-quan"}">${readCount ? "Tiếp tục học" : "Bắt đầu học"} ▶</a>
-          <a class="btn btn-blue" href="#/ban-do">Khám phá bản đồ 🫀</a>
+          <a class="btn btn-blue" href="#/flashcard">Ôn nhanh Flashcard 🃏</a>
           <a class="btn btn-ghost" href="#/luyen-tap">Luyện tập ngay</a>
         </div>
         <div class="hero-stats">
-          <div class="hero-stat"><b>9</b><span>bài học có cấu trúc</span></div>
+          <div class="hero-stat"><b>${totalLessons}</b><span>bài học (${totalChapters} hệ)</span></div>
           <div class="hero-stat"><b>${totalQ}+</b><span>câu hỏi trắc nghiệm</span></div>
-          <div class="hero-stat"><b>8</b><span>cấu trúc tương tác</span></div>
-          <div class="hero-stat"><b>2</b><span>vòng tuần hoàn</span></div>
+          <div class="hero-stat"><b>${window.Flashcards ? window.Flashcards.CARDS.length : 30}</b><span>thẻ Flashcard</span></div>
+          <div class="hero-stat"><b>9</b><span>mô hình .glb thật</span></div>
         </div>
       </div>
       <div class="hero-visual reveal visible">
@@ -66,6 +68,16 @@ window.Views = (function () {
       </div>
     </section>
 
+    ${user && user.role === "admin" ? `
+    <div class="card continue-banner admin-promo reveal mt-2">
+      <div class="cb-text">
+        <span class="chip chip-purple" style="margin-bottom:6px;">🛡️ Quản trị viên · ${esc(user.code || "ADMIN")}</span>
+        <h3>Trung tâm Quản trị AnatomAR</h3>
+        <p>Quản lý tài khoản người dùng, danh mục hệ cơ quan, thư viện mô hình 3D và cấu hình hệ thống.</p>
+      </div>
+      <a class="btn btn-primary" href="#/quan-tri">Mở bảng điều khiển →</a>
+    </div>` : ""}
+
     ${nextLesson ? `
     <div class="card continue-banner reveal mt-2">
       <div class="cb-text">
@@ -76,7 +88,7 @@ window.Views = (function () {
       <a class="btn btn-primary" href="#/bai-hoc/${nextLesson.id}">${readCount ? "Học tiếp →" : "Vào bài đầu tiên →"}</a>
     </div>` : `
     <div class="card continue-banner reveal mt-2">
-      <div class="cb-text"><h3>🎉 Bạn đã đọc hết 9 bài học!</h3><p>Giờ là lúc kiểm chứng: làm bộ ôn tập tổng hợp 20 câu.</p></div>
+      <div class="cb-text"><h3>🎉 Bạn đã đọc hết ${totalLessons} bài học!</h3><p>Giờ là lúc kiểm chứng: làm bộ ôn tập tổng hợp hoặc lật Flashcard ôn nhanh.</p></div>
       <a class="btn btn-primary" href="#/luyen-tap/on-tap">Ôn tập tổng hợp →</a>
     </div>`}
 
@@ -116,13 +128,13 @@ window.Views = (function () {
       </a>
       <a class="card card-hover feature-card reveal" style="--fc:#38bdf8" href="#/bai-hoc">
         <span class="feature-icon">${window.Diagrams.icon("overview", "#38bdf8")}</span>
-        <h3>Bài học có cấu trúc</h3><p>5 chương từ tổng quan đến đường đi của máu; mỗi bài có vị trí, cấu tạo, ví dụ và từ khóa.</p>
+        <h3>Bài học &amp; SVG tương tác</h3><p>10 chương phủ đủ Tuần hoàn, Cơ, Xương, Hô hấp, Tiêu hóa, Thần kinh &amp; Tiết niệu kèm sơ đồ SVG bấm chọn.</p>
         <span class="card-link">Xem chương trình →</span>
       </a>
-      <a class="card card-hover feature-card reveal" style="--fc:#fbbf24" href="#/luyen-tap">
+      <a class="card card-hover feature-card reveal" style="--fc:#fbbf24" href="#/flashcard">
         <span class="feature-icon">${window.Diagrams.icon("spark", "#fbbf24")}</span>
-        <h3>Trắc nghiệm chấm ngay</h3><p>${totalQ}+ câu hỏi trộn mỗi lượt, giải thích từng câu, lưu điểm tốt nhất của bạn.</p>
-        <span class="card-link">Vào luyện tập →</span>
+        <h3>Flashcard thẻ lật</h3><p>Ôn nhanh tên, vị trí và chức năng các cơ quan bằng thẻ lật 3D có lọc chưa thuộc.</p>
+        <span class="card-link">Lật thẻ ngay →</span>
       </a>
       <a class="card card-hover feature-card reveal" style="--fc:#34d399" href="#/tien-do">
         <span class="feature-icon">${window.Diagrams.icon("body", "#34d399")}</span>
@@ -148,7 +160,7 @@ window.Views = (function () {
           <span class="chip chip-blue">Xanh = nghèo O₂</span>
           <span class="chip chip-purple">Tím = trao đổi chất</span>
         </div>
-        <p class="small muted mt-2 mb-0">${user ? `Chào <b>${esc(user.name)}</b>, bạn đã đọc ${readCount}/9 bài. ` : ""}
+        <p class="small muted mt-2 mb-0">${user ? `Chào <b>${esc(user.name)}</b>, bạn đã đọc ${readCount}/${totalLessons} bài. ` : ""}
         Muốn hiểu sâu hơn? <a href="#/bai-hoc/tong-quan">Đọc bài tổng quan</a>.</p>
       </div>
     </div>`;
@@ -156,36 +168,60 @@ window.Views = (function () {
 
   /* ================= HỌC THEO HỆ CƠ QUAN ================= */
   function systems() {
+    const user = window.Store.currentUser();
     const organs = window.MapView.ORGANS;
-    const soon = [
-      ["Hệ hô hấp", "Phổi, khí quản, phế nang — mở rộng từ bài tuần hoàn phổi", "lungs"],
-      ["Hệ tiêu hóa", "Dạ dày, ruột, gan — liên hệ hệ cửa gan", "overview"],
-      ["Hệ thần kinh", "Não, tủy sống — điều hòa nhịp tim", "spark"],
-      ["Hệ vận động", "Xương, cơ — bơm cơ vân hỗ trợ tĩnh mạch", "body"],
-    ];
+    const allSys = window.Store.getOrganSystems().filter((s) => s.status !== "hidden");
+    const openSys = allSys.filter((s) => s.status === "open");
+    const soonSys = allSys.filter((s) => s.status === "soon");
+    const hasCirculatoryOpen = openSys.some((s) => s.id === "tuan-hoan");
+
     return `
     <div class="page-head reveal">
       <span class="page-kicker">Học theo hệ cơ quan</span>
-      <h1 class="page-title">Chọn hệ cơ quan để bắt đầu</h1>
-      <p class="page-desc">Giai đoạn này của AnatomAR tập trung trọn vẹn vào <b>hệ tuần hoàn</b> — nền tảng để hiểu mọi hệ cơ quan khác.</p>
+      <div class="flex-between" style="gap:12px;">
+        <h1 class="page-title" style="margin-bottom:0;">Chọn hệ cơ quan để bắt đầu</h1>
+        ${user && user.role === "admin" ? '<a class="btn btn-ghost btn-sm" href="#/quan-tri">⚙ Quản lý hệ cơ quan</a>' : ""}
+      </div>
+      <p class="page-desc" style="margin-top:10px;">Danh mục hệ cơ quan được quản trị viên cập nhật trực tiếp — hiện có <b>${openSys.length}</b> hệ đang mở học liệu${soonSys.length ? ` và <b>${soonSys.length}</b> hệ đang chuẩn bị` : ""}.</p>
     </div>
-    <div class="card system-hero reveal">
-      <div>
-        <span class="system-badge">● Đang mở học liệu đầy đủ</span>
-        <h2>Hệ tuần hoàn · Cardiovascular</h2>
-        <p class="muted mb-0">Tim, mạch máu và máu: 8 cấu trúc chính, 9 bài học, 5 chương và ngân hàng trắc nghiệm.
-        Học kèm bản đồ cơ thể tương tác để nhớ vị trí tương đối của từng cấu trúc.</p>
-        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
-          <a class="btn btn-primary btn-sm" href="#/bai-hoc">Vào danh sách bài →</a>
-          <a class="btn btn-blue btn-sm" href="#/ban-do">Mở bản đồ tương tác</a>
-          <a class="btn btn-ghost btn-sm" href="#/tim-3d">Xem Tim 3D 🫀</a>
-          <a class="btn btn-ghost btn-sm" href="#/co-the-3d">Cơ thể người 3D 🧍</a>
+
+    ${openSys.length ? openSys.map((sys) => {
+      if (sys.id === "tuan-hoan") {
+        return `
+        <div class="card system-hero reveal mb-2">
+          <div>
+            <span class="system-badge">● Đang mở học liệu đầy đủ</span>
+            <h2>${esc(sys.name)}${sys.english ? ` · ${esc(sys.english)}` : ""}</h2>
+            <p class="muted mb-0">${esc(sys.desc)}</p>
+            <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+              <a class="btn btn-primary btn-sm" href="#/bai-hoc">Vào danh sách bài →</a>
+              <a class="btn btn-blue btn-sm" href="#/ban-do">Mở bản đồ tương tác</a>
+              <a class="btn btn-ghost btn-sm" href="#/tim-3d">Xem Tim 3D 🫀</a>
+              <a class="btn btn-ghost btn-sm" href="#/co-the-3d">Cơ thể người 3D 🧍</a>
+            </div>
+          </div>
+          <div class="system-hero-3d" aria-hidden="true">
+            ${window.Illustrations3D.heroHTML(true)}
+          </div>
+        </div>`;
+      }
+      return `
+      <div class="card system-hero reveal mb-2" style="border-color:color-mix(in srgb, ${esc(sys.color || "#38bdf8")} 35%, transparent);">
+        <div>
+          <span class="system-badge" style="color:${esc(sys.color || "#34d399")};">● Đang mở</span>
+          <h2>${esc(sys.name)}${sys.english ? ` · ${esc(sys.english)}` : ""}</h2>
+          <p class="muted mb-0">${esc(sys.desc)}</p>
+          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm" href="${esc(sys.lessonRoute || "#/co-quan-3d")}">Khám phá ngay →</a>
+          </div>
         </div>
-      </div>
-      <div class="system-hero-3d" aria-hidden="true">
-        ${window.Illustrations3D.heroHTML(true)}
-      </div>
-    </div>
+        <div style="display:grid;place-items:center;">
+          <span class="feature-icon" style="--fc:${esc(sys.color || "#38bdf8")};width:82px;height:82px;">${window.Diagrams.icon(sys.icon || "heart", sys.color || "#38bdf8")}</span>
+        </div>
+      </div>`;
+    }).join("") : `<div class="card empty-state reveal"><span class="empty-icon">🫀</span>Hiện chưa có hệ cơ quan nào ở trạng thái Đang mở.</div>`}
+
+    ${hasCirculatoryOpen ? `
     <h2 class="section-title reveal"><span class="dot"></span> 8 cấu trúc chính của hệ tuần hoàn</h2>
     <div class="grid grid-2">
       ${organs.map((o) => {
@@ -200,17 +236,19 @@ window.Views = (function () {
           </span>
         </a>`;
       }).join("")}
-    </div>
+    </div>` : ""}
+
+    ${soonSys.length ? `
     <h2 class="section-title reveal"><span class="dot" style="background:var(--faint);box-shadow:none"></span> Các hệ cơ quan khác</h2>
     <div class="grid grid-4">
-      ${soon.map(([name, desc, ic]) => `
+      ${soonSys.map((sys) => `
         <div class="card system-soon reveal">
-          <span class="feature-icon" style="--fc:#6b7fa3">${window.Diagrams.icon(ic, "#6b7fa3")}</span>
-          <h3 style="font-size:1rem;margin:10px 0 4px;">${name}</h3>
-          <p class="muted small mb-0">${desc}</p>
+          <span class="feature-icon" style="--fc:${esc(sys.color || "#6b7fa3")}">${window.Diagrams.icon(sys.icon || "overview", sys.color || "#6b7fa3")}</span>
+          <h3 style="font-size:1rem;margin:10px 0 4px;">${esc(sys.name)}</h3>
+          <p class="muted small mb-0">${esc(sys.desc)}</p>
           <span class="chip">Sắp ra mắt — chưa có học liệu</span>
         </div>`).join("")}
-    </div>`;
+    </div>` : ""}`;
   }
 
   /* ================= DANH SÁCH CHƯƠNG & BÀI ================= */
@@ -219,17 +257,22 @@ window.Views = (function () {
     const readCount = order.filter((id) => window.Store.isLessonRead(id)).length;
     return `
     <div class="page-head reveal">
-      <span class="page-kicker">Chương trình học</span>
-      <h1 class="page-title">Chương và bài học hệ tuần hoàn</h1>
-      <p class="page-desc">Thứ tự gợi ý: tổng quan → tim & nhịp đập → mạch máu & máu → đường đi của máu → ôn tập.
-      Bạn có thể chọn bất kỳ bài nào, hoặc đi tiếp bài kế tiếp.</p>
+      <span class="page-kicker">Chương trình học giải phẫu toàn diện</span>
+      <div class="flex-between" style="gap:12px;flex-wrap:wrap;">
+        <h1 class="page-title" style="margin-bottom:0;">Chương và bài học giải phẫu</h1>
+        <a class="btn btn-blue btn-sm" href="#/flashcard">🃏 Ôn nhanh Flashcard</a>
+      </div>
+      <p class="page-desc" style="margin-top:10px;">Bao gồm Hệ tuần hoàn, Hệ cơ toàn thân, Hệ xương 206 xương, Hệ hô hấp, Hệ tiêu hóa, Hệ thần kinh và Tiết niệu. Mỗi bài đều có <b>sơ đồ SVG tương tác</b>, <b>mô hình 3D thật</b> và tự kiểm tra.</p>
       <div style="max-width:420px;margin-top:14px;">
         <div class="flex-between small muted" style="margin-bottom:5px;"><span>Đã đọc ${readCount}/${order.length} bài</span><span>${Math.round((readCount / order.length) * 100)}%</span></div>
         <div class="progress-track"><div class="progress-fill" style="width:${(readCount / order.length) * 100}%"></div></div>
       </div>
+      <div class="chapter-pills" style="margin-top:16px;">
+        ${D().chapters.map((c) => `<a class="btn btn-ghost btn-sm" href="#/bai-hoc" data-jump-chap="${c.id}">${esc(c.title.replace(/^Chương \d+ · /, ""))}</a>`).join("")}
+      </div>
     </div>
     ${D().chapters.map((c) => `
-      <section class="chapter-block reveal">
+      <section class="chapter-block reveal" id="chap-${c.id}">
         <div class="chapter-head">
           <h2>${esc(c.title)}</h2>
           <p class="chapter-goal">${esc(c.goal)}</p>
@@ -256,6 +299,15 @@ window.Views = (function () {
           </div>`}
       </section>`).join("")}`;
   }
+  function mountLessonsList() {
+    document.querySelectorAll("[data-jump-chap]").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = document.getElementById("chap-" + a.dataset.jumpChap);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
 
   /* ================= CHI TIẾT BÀI HỌC ================= */
   function lessonDetail(id) {
@@ -276,9 +328,14 @@ window.Views = (function () {
           <p class="la-short">${esc(l.short)}</p>
         </header>
 
+        <section class="lesson-section reveal">
+          <h2><span class="sec-ico">🧩</span> Sơ đồ SVG tương tác &amp; Đố nhận biết</h2>
+          ${window.Diagrams.interactiveHTML(l.id)}
+        </section>
+
         <figure class="diagram-box reveal" style="margin:0 0 22px;">
           ${window.Illustrations3D.diagramHTML(l.id)}
-          <figcaption>Mô hình 3D tương tác cho bài “${esc(l.name)}” — kéo để xoay, bấm chấm số xem vị trí & chức năng</figcaption>
+          <figcaption>Mô hình 3D tương tác cho bài “${esc(l.name)}” — kéo để xoay, bấm chấm số xem vị trí &amp; chức năng</figcaption>
         </figure>
 
         <section class="lesson-section reveal"><h2><span class="sec-ico">📍</span> Vị trí trong cơ thể</h2><p>${esc(l.position)}</p></section>
@@ -319,6 +376,7 @@ window.Views = (function () {
             ${read ? "✓ Đã đánh dấu hoàn thành" : "Đánh dấu đã đọc xong"}
           </button>
           <a class="btn btn-primary mt-1" style="width:100%;" href="#/luyen-tap/${l.id}">Luyện tập bài này (${(window.Quiz.getSet(l.id) || { questions: [] }).questions.length} câu)</a>
+          <a class="btn btn-ghost mt-1" style="width:100%;" href="#/flashcard">Ôn nhanh Flashcard 🃏</a>
           <a class="btn btn-ghost mt-1" style="width:100%;" href="#/ban-do">Xem trên bản đồ 🗺</a>
           <a class="btn btn-ghost mt-1" style="width:100%;" href="#/tim-3d">Khám phá Tim 3D 🫀</a>
         </div>
@@ -340,6 +398,7 @@ window.Views = (function () {
   function mountLesson(id) {
     const l = lessonById(id);
     if (!l) return;
+    window.Diagrams.mountInteractive(document.getElementById("app"));
     /* Tự kiểm tra nhanh trong bài */
     document.getElementById("selfCheck").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-sc-opt]");
@@ -382,7 +441,7 @@ window.Views = (function () {
       ["🫀", "Hiểu về tim", "Bộ Tim đạt ≥80%", hist.some((r) => r.setId === "tim" && r.correct / r.total >= 0.8)],
       ["🎯", "Điểm tuyệt đối", "Một lượt đúng 100%", hist.some((r) => r.correct === r.total)],
       ["🔥", "Bền bỉ", "Hoàn thành 10 lượt", hist.length >= 10],
-      ["🏆", "Tốt nghiệp", "Đọc hết 9 bài", readCount >= order.length],
+      ["🏆", "Tốt nghiệp", `Đọc hết ${order.length} bài`, readCount >= order.length],
     ];
     const dateFmt = (t) => new Date(t).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" }) + " " + new Date(t).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
     const scoreCls = (r) => (r.correct / r.total >= 0.8 ? "hi" : r.correct / r.total >= 0.5 ? "mid" : "lo");
@@ -391,6 +450,11 @@ window.Views = (function () {
       <span class="page-kicker">Tiến độ học tập</span>
       <h1 class="page-title">${user ? esc(user.name) : "Khách"} — hành trình của bạn</h1>
       <p class="page-desc">Tiến độ đọc bài, điểm số và lịch sử luyện tập ${user ? "của tài khoản đang đăng nhập" : "đang lưu tạm dưới tên khách"}.</p>
+      ${user ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+        ${user.code ? `<span class="chip chip-blue">Mã: ${esc(user.code)}</span>` : ""}
+        ${user.className ? `<span class="chip chip-purple">Lớp: ${esc(user.className)}</span>` : ""}
+        ${user.university ? `<span class="chip">🏫 ${esc(user.university)}</span>` : ""}
+      </div>` : ""}
     </div>
     ${user ? "" : `<div class="notice notice-warn reveal"><span class="notice-icon">🔐</span><span>Bạn chưa đăng nhập. <a href="#/dang-nhap">Đăng nhập</a> hoặc <a href="#/dang-ky">đăng ký</a> để mỗi tài khoản có tiến độ riêng. (Demo: dữ liệu lưu trong trình duyệt.)</span></div>`}
     <div class="stat-cards">
@@ -412,7 +476,7 @@ window.Views = (function () {
           </div>`;
         }).join("")}
         <div class="chapter-progress-row">
-          <div class="cpr-head"><b>Chương 5 · Ôn tập</b><span>${hist.some((r) => r.setId === "on-tap") ? "đã làm bài tổng hợp" : "chưa làm"}</span></div>
+          <div class="cpr-head"><b>Chương 10 · Ôn tập tổng hợp</b><span>${hist.some((r) => r.setId === "on-tap") ? "đã làm bài tổng hợp" : "chưa làm"}</span></div>
           <div class="progress-track"><div class="progress-fill green" style="width:${hist.some((r) => r.setId === "on-tap") ? 100 : 0}%"></div></div>
         </div>
         <a class="btn btn-ghost btn-sm mt-1" href="#/bai-hoc">Tiếp tục học →</a>
@@ -489,7 +553,7 @@ window.Views = (function () {
           <ul class="small muted" style="padding-left:18px;margin:0;">
             <li><b>Demo:</b> tài khoản, mật khẩu, tiến độ, câu hỏi bổ sung — tất cả lưu trong <code>localStorage</code> của trình duyệt, không mã hóa, không đồng bộ.</li>
             <li><b>Cần backend để dùng thật:</b> xác thực an toàn (băm mật khẩu, phiên), cơ sở dữ liệu chung, phân quyền giảng viên, đồng bộ tiến độ nhiều thiết bị.</li>
-            <li>Trang web <b>chỉ sử dụng 7 mô hình .glb thật</b> trong thư mục <code>Model GP</code> người dùng cung cấp (<code>heart · lungs · brain · liver · kidney · stomach · cardiovascular</code>). Các bài học vi cấu trúc và trang Cơ thể 3D chưa có file .glb tương ứng sẽ hiển thị trạng thái <b>“Chưa có mô hình”</b> thay vì tự dựng hình học giả.</li>
+            <li>Trang web sử dụng các mô hình .glb thật trong <code>assets/models/</code>, gồm bộ cơ quan, hệ cơ/xương và các model bổ sung cho phế nang, hồng cầu, bạch cầu, tiểu cầu. Các cấu trúc chưa có file tương ứng vẫn hiển thị trạng thái <b>“Chưa có mô hình”</b>.</li>
             <li>AR dùng <b>WebXR immersive-ar</b> — chỉ hoạt động trên thiết bị/trình duyệt hỗ trợ thật (Android + Chrome/ARCore); nơi không hỗ trợ sẽ thông báo rõ, không giả lập.</li>
           </ul>
         </div>
@@ -497,7 +561,7 @@ window.Views = (function () {
           <h3 style="font-size:1rem;">Công nghệ & nguồn tham khảo</h3>
           <ul class="small muted" style="padding-left:18px;margin:0;">
             <li>HTML ngữ nghĩa + CSS thuần + JavaScript thuần, không framework UI; riêng 3D dùng <a href="https://threejs.org" target="_blank" rel="noopener">Three.js r128</a> (MIT) lưu cục bộ, nạp lười khi vào trang có mô hình 3D.</li>
-            <li><b>Mô hình .glb giải phẫu thật:</b> bộ 7 tệp <code>heart · lungs · brain · liver · kidney · stomach · cardiovascular</code> trong <code>assets/models/</code> (từ thư mục <i>Model GP</i> do người dùng cung cấp), tải và dựng qua <code>GLTFLoader</code>. Trang web chỉ chuẩn hoá tỉ lệ và vật liệu để hiển thị — <b>không chỉnh sửa lưới tam giác của tệp gốc</b>. Riêng <code>cardiovascular.glb</code> được tô lại màu theo quy ước của site (đỏ = giàu oxy, xanh = nghèo oxy) vì tệp gốc tô theo loại mạch.</li>
+            <li><b>Mô hình .glb giải phẫu thật:</b> các tệp trong <code>assets/models/</code> được tải qua <code>GLTFLoader</code>. Trang web chỉ chuẩn hoá tỉ lệ và vật liệu để hiển thị — <b>không chỉnh sửa lưới tam giác của tệp gốc</b>. Riêng <code>cardiovascular.glb</code> được tô lại màu theo quy ước của site (đỏ = giàu oxy, xanh = nghèo oxy) vì tệp gốc tô theo loại mạch.</li>
             <li>Cấu trúc thư mục tham khảo từ repo nhóm <a href="https://github.com/khanhhuyen-ops/cse122-anatomar-team404" target="_blank" rel="noopener">cse122-anatomar-team404</a> (giai đoạn thiết kế).</li>
             <li>Nội dung giải phẫu biên soạn ở mức nhập môn từ kiến thức giáo khoa chuẩn; không thay thế tài liệu giảng dạy chính thức.</li>
           </ul>
@@ -509,5 +573,5 @@ window.Views = (function () {
     </div>`;
   }
 
-  return { home, systems, lessons, lessonDetail, mountLesson, progress, mountProgress, about, orderedLessons, esc };
+  return { home, systems, lessons, mountLessonsList, lessonDetail, mountLesson, progress, mountProgress, about, orderedLessons, esc };
 })();

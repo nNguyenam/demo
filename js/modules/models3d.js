@@ -23,6 +23,12 @@ window.Models3D = (function () {
     liver: { url: "assets/models/liver.glb", name: "Gan", height: 3.0 },
     kidney: { url: "assets/models/kidney.glb", name: "Thận", height: 3.2 },
     stomach: { url: "assets/models/stomach.glb", name: "Dạ dày", height: 3.4 },
+    alveoli: { url: "assets/models/alveoli.glb", name: "Phế nang", height: 4.6 },
+    platelet: { url: "assets/models/platelet.glb", name: "Tiểu cầu", height: 2.4 },
+    "red-blood-cell": { url: "assets/models/red-blood-cell.glb", name: "Hồng cầu", height: 2.4 },
+    "white-blood-cell": { url: "assets/models/white-blood-cell.glb", name: "Bạch cầu", height: 2.4 },
+    myology: { url: "assets/models/myology.glb", name: "Hệ cơ toàn thân", height: 5.8, heavy: true },
+    arthrology: { url: "assets/models/arthrology.glb", name: "Hệ xương & khớp", height: 5.8, heavy: true },
     cv: {
       url: "assets/models/cardiovascular.glb", name: "Toàn thân hệ tuần hoàn", height: 6.4, heavy: true,
       recolor: {
@@ -40,6 +46,18 @@ window.Models3D = (function () {
     return String(name || "").toLowerCase().replace(/\.0*\d+$/, "").replace(/[\s-]+/g, "_").replace(/_0$/, "");
   }
 
+  function resolveSpec(key) {
+    if (SPECS[key]) {
+      const lib = window.Store && window.Store.getModelsLibrary ? window.Store.getModelsLibrary().find((m) => m.key === key) : null;
+      return lib ? Object.assign({}, SPECS[key], { name: lib.name, url: lib.url || SPECS[key].url, height: lib.height || SPECS[key].height, heavy: lib.heavy }) : SPECS[key];
+    }
+    if (window.Store && window.Store.getModelsLibrary) {
+      const lib = window.Store.getModelsLibrary().find((m) => m.key === key);
+      if (lib) return { url: lib.url || ("assets/models/" + lib.file), name: lib.name, height: lib.height || 3.5, centerY: lib.centerY || 0, heavy: Boolean(lib.heavy) };
+    }
+    return null;
+  }
+
   /* Máy yếu / màn nhỏ thì không tải model 1,5 triệu tam giác */
   function heavyOK() {
     const cores = navigator.hardwareConcurrency || 4;
@@ -47,7 +65,7 @@ window.Models3D = (function () {
     return window.innerWidth >= 720 && cores >= 4 && mem >= 3;
   }
   function usable(key) {
-    const sp = SPECS[key];
+    const sp = resolveSpec(key);
     return !!sp && (!sp.heavy || heavyOK());
   }
 
@@ -64,7 +82,7 @@ window.Models3D = (function () {
   /* ---------- GẮN MODEL VÀO VIEWER ----------
    * opts: { height, centerY, opacity, roughness, emissive, pick, onSelectTag } */
   async function attach(v, key, opts) {
-    const sp = SPECS[key];
+    const sp = resolveSpec(key);
     if (!sp) throw new Error("Không đăng ký model: " + key);
     const e = E();
     const o = opts || {};

@@ -18,7 +18,7 @@ theo dõi tiến độ và khu vực giảng viên demo.
 >    **Tim 3D**, card 3D của bài **Tim**, chế độ **Mạch máu thật** trên **Bản đồ** và trang
 >    **Cơ quan 3D**. Code **không sửa lưới tam giác** của tệp gốc, chỉ chỉnh vật liệu/màu và
 >    thêm điểm nóng.
-> 2. **Mesh giải phẫu nguồn mở**: `anatomy.glb` (467 cơ/gân) + `skeleton.glb` (201 xương)
+> 2. **Mesh giải phẫu nguồn mở**: `myology.glb` (cơ) + `arthrology.glb` (xương/khớp)
 >    từ BodyParts3D / Z-Anatomy, giấy phép CC-BY-SA (xem mục Nguồn).
 > 3. **Mô hình dựng bằng code (procedural)** cho các **vi cấu trúc** mà tệp cung cấp không
 >    biểu diễn: thành động mạch, thành tĩnh mạch + van, mao mạch, thành phần máu, hệ dẫn
@@ -89,10 +89,10 @@ js/
                         hotspot chiếu từ tọa độ 3D, highlight, dòng máu, dispose, loadGLB
     models3d.js         CẦU NỐI sang file .glb của nhóm: bảng SPECS (đường dẫn, kích thước,
                         tô lại màu, lớp mô nền), attach/tag/keep/anchors, chặn thiết bị yếu
-    illustrations3d.js  9 MINH HỌA 3D theo bài: bài "tim" dùng heart.glb thật + 8 bài còn
-                        lại dựng procedural (động mạch, tĩnh mạch + van, mao mạch,
-                        thành phần máu, phổi, vòng tuần hoàn, hệ dẫn truyền)
-    body3d.js           Trình khám phá CƠ THỂ 3D: anatomy.glb + skeleton.glb, 467 cơ có tên,
+    illustrations3d.js  Minh họa 3D theo bài: dùng model .glb thật khi đã có (tim, phổi,
+                        phế nang, thành phần máu, cơ/xương), các cấu trúc còn thiếu dùng
+                        trạng thái chờ bổ sung
+    body3d.js           Trình khám phá CƠ THỂ 3D: myology.glb + arthrology.glb, dữ liệu cơ
                         lọc theo nhóm, bật xương, tô màu phân vùng
     map.js              Bản đồ hệ tuần hoàn 3D: 3 chế độ (cơ thể / sơ đồ / **mạch máu thật**
                         từ cardiovascular.glb), orbit–zoom, hotspot, tooltip, chú giải màu
@@ -121,8 +121,9 @@ server.js               Server tĩnh Node tối giản (tùy chọn, xem Cách 3
 
 - **9 bài học** đủ 8 cấu trúc yêu cầu (Tim, Động mạch, Tĩnh mạch, Mao mạch, Máu,
   Phổi & tuần hoàn phổi, Tuần hoàn hệ thống, Hệ dẫn truyền tim) + bài Tổng quan.
-- **Minh họa 3D cho mọi bài học**: mỗi bài một mô hình Three.js dựng bằng code (procedural),
-  xoay/zoom/reset, hotspot đánh số chọn được → highlight + bảng thông tin, dòng máu anim.
+- **Minh họa 3D cho mọi bài học**: mỗi bài có khung Three.js với xoay/zoom/reset, hotspot
+  đánh số chọn được → highlight + bảng thông tin; bài có model `.glb` thật sẽ nạp model tương ứng,
+  bài còn thiếu hiển thị trạng thái chờ bổ sung.
 - **Bản đồ tuần hoàn 3D** (3 chế độ: cơ thể / sơ đồ / **mạch máu thật** từ `cardiovascular.glb`):
   orbit–zoom, chọn cơ quan → tooltip +
   khung chi tiết + liên kết bài học, dòng máu chảy anim, chú giải đỏ/xanh/tím/vàng kèm nhãn
@@ -215,7 +216,7 @@ server.js               Server tĩnh Node tối giản (tùy chọn, xem Cách 3
 - **Mesh cơ thể người thật** trong trình khám phá Cơ thể 3D và hình người mờ trên bản đồ:
   [BodyParts3D](https://lifesciencedb.jp/bp3d/) (CC-BY-SA 2.1 JP) / [Z-Anatomy](https://www.z-anatomy.com/)
   (CC-BY-SA 4.0), chuyển đổi sang `.glb` qua pipeline [BodyExplorer](https://github.com/JohanBellander/BodyExplorer)
-  (MIT). File `assets/models/anatomy.glb` (467 cơ) và `skeleton.glb` (201 xương); ghi công
+  (MIT). File `assets/models/myology.glb` (cơ) và `arthrology.glb` (xương/khớp); ghi công
   trong trang Giới thiệu và `assets/models/README.md`.
 - Font: Be Vietnam Pro (Google Fonts, miễn phí) — có font dự phòng khi ngoại tuyến.
 
@@ -365,7 +366,7 @@ chỉ cần copy nguyên thư mục này lên, không cần bước build.
 | Điều hướng | 15 tuyến đổi đúng tiêu đề + nội dung; tuyến lạ hiện "Trang không tồn tại" |
 | Trang chủ | thẻ mới "Thư viện cơ quan 3D" hiển thị, link `#/co-quan-3d` hoạt động |
 | `#/tim-3d` | canvas 3D, nhãn **"⬢ Mô hình 3D thật · heart.glb · có ảnh bề mặt giải phẫu"**, 8 hotspot + 8 mục danh sách, bấm mục → bảng `#tdInfo` đúng, overlay tải đã ẩn |
-| `#/co-the-3d` | `anatomy.glb` + `skeleton.glb` nạp xong, canvas 685×480, bảng điều khiển (bộ xương / tô nhóm cơ / lưới / tự xoay) đã gắn |
+| `#/co-the-3d` | `myology.glb` + `arthrology.glb` nạp xong, canvas 685×480, bảng điều khiển (bộ xương / tô nhóm cơ / lưới / tự xoay) đã gắn |
 | `#/ban-do` | canvas + 9 hotspot ở chế độ cơ thể; tab **"Mạch máu thật"** nạp `cardiovascular.glb`, hiện 8 hotspot (khoảng cách gần nhất 34px), thanh 4 bộ lọc + ghi chú recolour hiện, bấm cấu trúc → chi tiết "Tim · 4 buồng … các mesh Right_atrium…" |
 | `#/co-quan-3d` | 7 tab; `heart.glb` rồi `lungs.glb` nạp thành công, badge đổi theo tệp, luôn đúng 1 canvas |
 | `#/bai-hoc/tim` | badge **"⬢ Model .glb thật · heart.glb"**, 8 hotspot |
