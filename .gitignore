@@ -1,0 +1,43 @@
+# ===== AnatomAR .gitignore =====
+# Dự án tĩnh, không có bước build và không có dependency.
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Nhật ký và tệp tạm
+*.log
+npm-debug.log*
+tmp/
+temp/
+.cache/
+
+# Node 
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# Thư mục đóng gói / deploy lại được — không cần trong Git
+dist/
+build/
+out/
+site.webmanifest.bak
+
+# Biến môi trường — CHỈ nạp tệp mẫu, không nạp tệp thật
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Tệp mô tả của công cụ khác (không thuộc repo GitHub)
+.*.qoder.site

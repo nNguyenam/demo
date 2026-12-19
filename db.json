@@ -1,0 +1,403 @@
+{
+  "users": [
+    {
+      "id": "u-sv-demo",
+      "name": "Nguyễn Văn An",
+      "email": "anatomar@gmail.com",
+      "code": "2151060001",
+      "role": "student",
+      "status": "active",
+      "university": "Đại Học Thủy Lợi",
+      "className": "67ANM1",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "u-sv-02",
+      "name": "Lê Thị Minh Châu",
+      "email": "chaultm@tlu.edu.vn",
+      "code": "2151060002",
+      "role": "student",
+      "status": "active",
+      "university": "Đại Học Thủy Lợi",
+      "className": "67ANM1",
+      "createdAt": "2026-12-02T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "u-sv-03",
+      "name": "Phạm Quốc Bảo",
+      "email": "baopq@tlu.edu.vn",
+      "code": "2151060003",
+      "role": "student",
+      "status": "inactive",
+      "university": "Đại Học Thủy Lợi",
+      "className": "67ANM2",
+      "createdAt": "2026-12-03T08:00:00Z",
+      "updatedAt": "2026-12-11T08:00:00Z"
+    },
+    {
+      "id": "u-gv-demo",
+      "name": "TS. Trần Thị Bình",
+      "email": "giangvien.anatomar@gmail.com",
+      "code": "GV001",
+      "role": "teacher",
+      "status": "active",
+      "university": "Đại Học Thủy Lợi",
+      "className": "Bộ môn Giải phẫu",
+      "createdAt": "2026-11-15T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "u-admin-demo",
+      "name": "Quản trị Hệ thống",
+      "email": "admin.anatomar@gmail.com",
+      "code": "AD001",
+      "role": "admin",
+      "status": "active",
+      "university": "Đại Học Thủy Lợi",
+      "className": "Phòng Quản trị HT",
+      "createdAt": "2026-11-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    }
+  ],
+  "bodySystems": [
+    {
+      "id": "sys-cardiovascular",
+      "name": "Hệ tuần hoàn",
+      "slug": "he-tuan-hoan",
+      "description": "Tim, động mạch, tĩnh mạch và mao mạch vận chuyển máu nuôi cơ thể.",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "sys-respiratory",
+      "name": "Hệ hô hấp",
+      "slug": "he-ho-hap",
+      "description": "Đường dẫn khí và hai lá phổi thực hiện trao đổi khí O2 và CO2.",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "sys-digestive",
+      "name": "Hệ tiêu hóa",
+      "slug": "he-tieu-hoa",
+      "description": "Ống tiêu hóa và các tuyến tiêu hóa giúp hấp thu dinh dưỡng.",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "sys-nervous",
+      "name": "Hệ thần kinh",
+      "slug": "he-than-kinh",
+      "description": "Não bộ, tủy sống và dây thần kinh điều khiển hoạt động cơ thể.",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "sys-musculoskeletal",
+      "name": "Hệ cơ - xương - khớp",
+      "slug": "he-co-xuong-khop",
+      "description": "Khung xương, khớp và hệ cơ tạo hình dáng và vận động.",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    }
+  ],
+  "organs": [
+    {
+      "id": "org-heart",
+      "systemId": "sys-cardiovascular",
+      "name": "Tim",
+      "latinName": "Cor",
+      "summary": "Cơ quan bơm máu gồm 4 buồng: 2 tâm nhĩ và 2 tâm thất.",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "org-lungs",
+      "systemId": "sys-respiratory",
+      "name": "Phổi",
+      "latinName": "Pulmo",
+      "summary": "Cơ quan trao đổi khí chính nằm trong lồng ngực.",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "org-stomach",
+      "systemId": "sys-digestive",
+      "name": "Dạ dày",
+      "latinName": "Gaster",
+      "summary": "Túi cơ rỗng co bóp và tiết dịch vị tiêu hóa thức ăn.",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "org-liver",
+      "systemId": "sys-digestive",
+      "name": "Gan",
+      "latinName": "Hepar",
+      "summary": "Tuyến tiêu hóa lớn nhất cơ thể, chuyển hóa và giải độc.",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "org-kidney",
+      "systemId": "sys-cardiovascular",
+      "name": "Thận",
+      "latinName": "Ren",
+      "summary": "Cặp cơ quan lọc máu, điều hòa nước và điện giải.",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    }
+  ],
+  "organModels": [
+    {
+      "id": "mdl-heart",
+      "organId": "org-heart",
+      "name": "Mô hình Tim 3D",
+      "file": "assets/models/heart.glb",
+      "sourceType": "glb",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "mdl-lungs",
+      "organId": "org-lungs",
+      "name": "Mô hình Phổi 3D",
+      "file": "assets/models/lungs.glb",
+      "sourceType": "glb",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "mdl-stomach",
+      "organId": "org-stomach",
+      "name": "Mô hình Dạ dày 3D",
+      "file": "assets/models/stomach.glb",
+      "sourceType": "glb",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "mdl-liver",
+      "organId": "org-liver",
+      "name": "Mô hình Gan 3D",
+      "file": "assets/models/liver.glb",
+      "sourceType": "glb",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "mdl-kidney",
+      "organId": "org-kidney",
+      "name": "Mô hình Thận 3D",
+      "file": "assets/models/kidney.glb",
+      "sourceType": "glb",
+      "status": "active",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    }
+  ],
+  "quizQuestions": [
+    {
+      "id": "q-01",
+      "setId": "tim",
+      "prompt": "Tim người bình thường có bao nhiêu buồng?",
+      "options": ["2 buồng", "3 buồng", "4 buồng", "5 buồng"],
+      "answerIndex": 2,
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "q-02",
+      "setId": "tim",
+      "prompt": "Buồng tim nào bơm máu giàu oxy vào động mạch chủ?",
+      "options": ["Tâm nhĩ phải", "Tâm thất phải", "Tâm nhĩ trái", "Tâm thất trái"],
+      "answerIndex": 3,
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "q-03",
+      "setId": "dong-mach",
+      "prompt": "Động mạch lớn nhất trong cơ thể người là gì?",
+      "options": ["Động mạch phổi", "Động mạch chủ", "Động mạch cảnh", "Động mạch đùi"],
+      "answerIndex": 1,
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "q-04",
+      "setId": "tong-quan",
+      "prompt": "Vòng tuần hoàn nhỏ đưa máu từ tim đến cơ quan nào?",
+      "options": ["Gan", "Thận", "Phổi", "Não"],
+      "answerIndex": 2,
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "q-05",
+      "setId": "tim",
+      "prompt": "Van nằm giữa tâm nhĩ trái và tâm thất trái là van nào?",
+      "options": ["Van hai lá", "Van ba lá", "Van động mạch chủ", "Van động mạch phổi"],
+      "answerIndex": 0,
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    }
+  ],
+  "quizAttempts": [
+    {
+      "id": "att-01",
+      "userId": "u-sv-demo",
+      "setId": "tong-quan",
+      "score": 11,
+      "total": 15,
+      "status": "completed",
+      "createdAt": "2026-12-05T09:00:00Z",
+      "updatedAt": "2026-12-05T09:05:00Z"
+    },
+    {
+      "id": "att-02",
+      "userId": "u-sv-demo",
+      "setId": "tim",
+      "score": 14,
+      "total": 20,
+      "status": "completed",
+      "createdAt": "2026-12-07T10:00:00Z",
+      "updatedAt": "2026-12-07T10:08:00Z"
+    },
+    {
+      "id": "att-03",
+      "userId": "u-sv-demo",
+      "setId": "tim",
+      "score": 17,
+      "total": 20,
+      "status": "completed",
+      "createdAt": "2026-12-09T14:00:00Z",
+      "updatedAt": "2026-12-09T14:06:00Z"
+    },
+    {
+      "id": "att-04",
+      "userId": "u-sv-demo",
+      "setId": "dong-mach",
+      "score": 15,
+      "total": 20,
+      "status": "completed",
+      "createdAt": "2026-12-10T15:00:00Z",
+      "updatedAt": "2026-12-10T15:07:00Z"
+    },
+    {
+      "id": "att-05",
+      "userId": "u-sv-02",
+      "setId": "tim",
+      "score": 18,
+      "total": 20,
+      "status": "completed",
+      "createdAt": "2026-12-11T08:30:00Z",
+      "updatedAt": "2026-12-11T08:36:00Z"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "fc-01",
+      "topic": "Tim",
+      "front": "Tâm thất trái (Ventriculus sinister)",
+      "back": "Buồng tim có thành cơ dày nhất, bơm máu giàu oxy vào động mạch chủ.",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "fc-02",
+      "topic": "Tim",
+      "front": "Nút xoang nhĩ (SA node)",
+      "back": "Trung tâm phát nhịp tự nhiên của tim nằm ở thành tâm nhĩ phải.",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "fc-03",
+      "topic": "Mạch máu",
+      "front": "Động mạch phổi",
+      "back": "Dẫn máu nghèo oxy từ tâm thất phải lên phổi để trao đổi khí.",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "fc-04",
+      "topic": "Mạch máu",
+      "front": "Tĩnh mạch chủ trên",
+      "back": "Thu nhận máu tĩnh mạch từ đầu, cổ, chi trên đổ về tâm nhĩ phải.",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    },
+    {
+      "id": "fc-05",
+      "topic": "Sinh lý",
+      "front": "Chu chuyển tim",
+      "back": "Gồm pha tâm thu (co bóp tống máu) và tâm trương (giãn nhận máu).",
+      "createdAt": "2026-12-01T08:00:00Z",
+      "updatedAt": "2026-12-10T08:00:00Z"
+    }
+  ],
+  "memorizedMarkers": [
+    {
+      "id": "mk-01",
+      "userId": "u-sv-demo",
+      "organId": "org-heart",
+      "label": "Tâm nhĩ phải",
+      "memorized": true,
+      "createdAt": "2026-12-06T08:00:00Z",
+      "updatedAt": "2026-12-06T08:00:00Z"
+    },
+    {
+      "id": "mk-02",
+      "userId": "u-sv-demo",
+      "organId": "org-heart",
+      "label": "Tâm thất trái",
+      "memorized": true,
+      "createdAt": "2026-12-06T08:05:00Z",
+      "updatedAt": "2026-12-06T08:05:00Z"
+    },
+    {
+      "id": "mk-03",
+      "userId": "u-sv-demo",
+      "organId": "org-heart",
+      "label": "Cung động mạch chủ",
+      "memorized": true,
+      "createdAt": "2026-12-07T09:00:00Z",
+      "updatedAt": "2026-12-07T09:00:00Z"
+    },
+    {
+      "id": "mk-04",
+      "userId": "u-sv-demo",
+      "organId": "org-lungs",
+      "label": "Phế quản chính phải",
+      "memorized": false,
+      "createdAt": "2026-12-08T10:00:00Z",
+      "updatedAt": "2026-12-08T10:00:00Z"
+    },
+    {
+      "id": "mk-05",
+      "userId": "u-sv-02",
+      "organId": "org-heart",
+      "label": "Van hai lá",
+      "memorized": true,
+      "createdAt": "2026-12-09T11:00:00Z",
+      "updatedAt": "2026-12-09T11:00:00Z"
+    }
+  ]
+}
